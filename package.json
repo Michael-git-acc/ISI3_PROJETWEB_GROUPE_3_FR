@@ -1,0 +1,28 @@
+{
+  "name": "isi3_projetweb_groupe_3_fr",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Michael-git-acc/ISI3_PROJETWEB_GROUPE_3_FR.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Michael-git-acc/ISI3_PROJETWEB_GROUPE_3_FR/issues"
+  },
+  "homepage": "https://github.com/Michael-git-acc/ISI3_PROJETWEB_GROUPE_3_FR#readme",
+  "devDependencies": {
+    "sass": "^1.96.0",
+    "vite": "^7.2.7"
+  },
+  "dependencies": {
+    "@popperjs/core": "^2.11.8",
+    "bootstrap": "^5.3.8"
+  }
+}
