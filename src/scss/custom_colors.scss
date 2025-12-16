@@ -20,7 +20,7 @@ $custom-colors: (
     "custom-purple": #5B4FD8,
     "custom-dark-purple": #9B51E0,
 
-    "custom-light-gray": #F5F7FA,
+    "custom-light-gray": #DDDDDD,
     "custom-gray": #8E8E93
 );
 
@@ -39,9 +39,30 @@ $theme-colors: map-merge($theme-colors, $custom-colors );
 @import "../../node_modules/bootstrap/scss/containers";
 @import "../../node_modules/bootstrap/scss/grid";
 @import "../../node_modules/bootstrap/scss/helpers";
+@import "../../node_modules/bootstrap/scss/bootstrap";
+
 // ...
 
 // 7. Optionally include utilities API last to generate classes based on the Sass map in `_utilities.scss`
 @import "../../node_modules/bootstrap/scss/utilities/api";
-
+@import "../../node_modules/bootstrap-icons/font/bootstrap-icons";
 // 8. Add additional custom code here
+// Import all of Bootstrap’s CSS
+$bottom_nav_bar_height: 60px;
+
+.app-body{
+    max-height: calc(100vh - $bottom_nav_bar_height - 16px);
+    height: calc(100vh - $bottom_nav_bar_height - 16px);
+    overflow: auto;
+    @include media-breakpoint-up(md){
+        height: 99vh;
+        max-height: 100vh;
+    }
+}
+
+.bottom-nav-bar{
+    height: $bottom_nav_bar_height;
+    @include media-breakpoint-up(md){
+        height: 100vh;
+    }
+}
