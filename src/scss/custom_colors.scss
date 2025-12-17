@@ -14,7 +14,8 @@
 
 $custom-colors: (
     "custom-blue": #1E5A8E,
-    "custom-light-blue": #4BA3D9,
+    "custom-light-blue": #3e5a8e2d,
+    "custom-light-blue2": #4BA3D9,
     "custom-gold": #F5A623,
     "custom-pink": #E85D75,
     "custom-purple": #5B4FD8,
@@ -55,7 +56,7 @@ $bottom_nav_bar_height: 60px;
     height: calc(100vh - $bottom_nav_bar_height - 16px);
     overflow: auto;
     @include media-breakpoint-up(md){
-        height: 99vh;
+        height: 100vh;
         max-height: 100vh;
     }
 }
@@ -64,5 +65,32 @@ $bottom_nav_bar_height: 60px;
     height: $bottom_nav_bar_height;
     @include media-breakpoint-up(md){
         height: 100vh;
+    }
+}
+
+.selected-menu-item{
+    color: map-get($map: $custom-colors, $key: "custom-blue");
+    background-color: map-get($map: $custom-colors, $key: "custom-light-blue");
+    border: 2px solid map-get($map: $custom-colors, $key: "custom-blue");
+    border-radius: 10px;
+}
+
+.menu-item{
+    font-size: 16px;
+    @include media-breakpoint-up(md){
+        font-size: 20px;
+        transition: 500ms;
+    }
+}
+
+.menu-item:hover{
+    font-size: 16px;
+    @include media-breakpoint-up(md){
+        font-size: 20px;
+        color: map-get($map: $custom-colors, $key: "custom-blue");
+        background-color: map-get($map: $custom-colors, $key: "custom-light-blue");
+        border-radius: 10px;
+        transform: scale(1.03);
+        transition: 600ms;
     }
 }
