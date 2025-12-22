@@ -1,0 +1,51 @@
+@import "custom_colors";
+
+.saving-header{
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+    position: relative;
+    left: 12px;
+    width: 100vw;
+    box-shadow: 0px 3px 8px #10101057;
+    height: 216px;
+    @include media-breakpoint-up(md){
+        position: relative;
+        left: 0px;
+        width: 100%; 
+    }
+}
+
+.saving-header h1{
+    font-size:40px;
+    @include media-breakpoint-up(md){
+
+        
+    }
+}
+
+.quick-saving-button{
+    border: 0px;
+    box-shadow: 0px 3px 8px #1010102a;
+    padding: 8px 12px;
+    @include media-breakpoint-up(md){ 
+        padding: 12px 20px;
+        margin: 0px 8px;
+    }
+    
+}
+
+.saving-objectives-box{
+    box-shadow: 0px 3px 8px #1010102a;
+    border-radius: 20px;
+    width: calc(100%);
+    @include media-breakpoint-up(md){
+    }
+}
+
+.saving-objectives-icons{
+    width: 50px;
+    height: 50px;
+    background-color: #158cd6;
+    border-radius: 20px;
+    margin-right: 12px;
+}
