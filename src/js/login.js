@@ -3,28 +3,58 @@ import { User } from '../js/models/User';
 import '../scss/login.scss';
 import $ from 'jquery'
 
-$("#signin_button").on("click", function(event){
-    console.log("email:" + $("#email").val() + "password: " +$("#password").val());
-    let req= UserRepo.authUser($("#email").val());
-    req.onsuccess= function(){
-        console.log("user logged in:");
-        console.log(req);
-        let user= new User();
-        user.fromObject(req.result);
-        if($("#password").val() == user.password){
-            $("#login-form").submit();
-        }
-        else{
-            console.log("wrong password")
+function validator(){
+    let valid=true;
+    if($("#email").val() == ""){
+        $("#email_error").html("Fill this field please");
+        valid= false;
+    }
+    else{
+        let req= UserRepo.getUserByMail($("#email").val());
+        req.onsuccess= function(){
+            if(req.result == undefined){
+                $("#email_error").html("There is no user with this email");
+                valid= false;
+            }else{
+                let user = new User();
+                user.fromObject(req.result);
+                if($("#password").val() != user.password){
+                    $("#password_error").html("The password is wrong");
+                    valid= false;
+                }
+            }
         }
     }
 
-    req.onerror= function(event){
-        console.log("can't log user");
-        event.stopPropagation();
-        console.log(false);
-    } 
-    
-    console.log(req);
+    if($("#password").val() == ""){
+        $("#password_error").html("Fill this field please");
+        valid= false;
+    }
 
+    return valid;
+
+}
+
+$("#signin_button").on("click", function(event){
+    $(".field_error").html("");
+    if(validator()){
+        let req= UserRepo.authUser($("#email").val());
+        req.onsuccess= function(){
+            console.log("user logged in:");
+            console.log(req);
+            let user= new User();
+            user.fromObject(req.result);
+            
+            $("#login-form").submit();
+
+        }
+
+        req.onerror= function(event){
+            console.log("can't log user");
+            event.stopPropagation();
+            console.log(false);
+        } 
+        
+        console.log(req);
+    }
 });
