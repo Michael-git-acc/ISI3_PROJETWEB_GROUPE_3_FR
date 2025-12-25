@@ -4,8 +4,8 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <script type="module" src="../../js/main.js"></script>
-    <script type="module" src="../../js/login.js"></script>
-    <link rel="stylesheet" href="../../styles/login_styles.css"/>
+    <script type="module" src="../../js/create_account.js"></script>
+    <link rel="stylesheet" href="../../styles/create_account_styles.css"/>
     <title>Login</title>
 </head>
 <body>
@@ -14,15 +14,29 @@
             <div class="login-form">
                 <h1>Signup</h1>
                 <form action="" id="login-form">
-                    <label for="name">Email</label><br/>
-                    <input type="text" id="name" name="name" class="field focus-ring" style="--bs-focus-ring-color:blue;"/><br/>
-                    <label for="password">Password</label><br/>
-                    <input type="password" id="password" name="password" class="field"/><br/>
-                    <button class="btn btn-custom-blue text-light w-100 rounded-5 mt-4">Signup</button>
-                    <div class="position-absolute bottom-0 mb-3">
-                        Don't have an account <a href=""  class="text-custom-light-blue">click here</a>
+                    <div class="field-list">
+                        <div class="row row-cols-1 row-cols-md-2 g-md-2">
+                            <div class="col">
+                                <label for="name">Name</label><br/>
+                                <input type="text" id="name" name="name" class="field focus-ring" style="--bs-focus-ring-color:blue;"/><br/>    
+                            </div>
+                            <div class="col">
+                                <label for="firstname">Firstname</label><br/>
+                                <input type="text" id="firstname" name="firstname" class="field focus-ring" style="--bs-focus-ring-color:blue;"/><br/> 
+                            </div>
+                        </div>
+                        <label for="email">Email</label><br/>
+                        <input type="email" id="email" name="email" class="field focus-ring" style="--bs-focus-ring-color:blue;"/><br/>
+                        <label for="password">Password</label><br/>
+                        <input type="password" id="password" name="password" class="field"/><br/>
+                        <label for="confirm_password">Confirm assword</label><br/>
+                        <input type="password" id="confirm_password" name="confirm_password" class="field"/><br/>
                     </div>
                 </form>
+                <button class="btn btn-custom-blue text-light w-100 rounded-5 mt-4" id="signup_button">Signup</button>
+                <div class="position-absolute bottom-0 mb-3" id="switch">
+                    Don't have an account <a href="../create_account/create_account.html"  class="text-custom-light-blue">click here</a>
+                </div>
             </div>
         </div>
     </div>
