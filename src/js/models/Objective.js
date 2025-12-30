@@ -1,9 +1,11 @@
-class Objective{
-    constructor(id,type, montant, motif, dateDebut, auteur, montantAtteint, dateFin, color){
+export class Objective{
+    constructor(id,type,objectiveName, montant, motif, icon, dateDebut, auteur, montantAtteint, dateFin, color){
         this.id= id;
         this.type= type;
+        this.objectiveName= objectiveName;
         this.montant= montant;
         this.motif= motif;
+        this.icon= icon;
         this.dateDebut= dateDebut;
         this.auteur= auteur;
         this.montantAtteint= montantAtteint;
@@ -15,8 +17,10 @@ class Objective{
         return {
             'id': this.id,
             'type': this.type,
+            'objectiveName': this.objectiveName,
             'montant': this.montant,
             'motif': this.motif,
+            'icon': this.icon,
             'dateDebut': this.dateDebut,
             'auteur': this.auteur,
             'montantAtteint': this.montantAtteint,
@@ -28,8 +32,10 @@ class Objective{
     fromObject(object){
         this.id= object.id;
         this.type= object.type;
+        this.objectiveName = object.objectiveName;
         this.montant= object.montant;
         this.motif= object.motif;
+        this.icon= object.icon;
         this.dateDebut= object.dateDebut;
         this.auteur= object.auteur;
         this.montantAtteint= object.montantAtteint;

@@ -60,7 +60,8 @@ $bottom_nav_bar_height: 60px;
 .app-body{
     max-height: calc(100vh - $bottom_nav_bar_height);
     height: calc(100vh - $bottom_nav_bar_height);
-    overflow: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
     @include media-breakpoint-up(md){
         height: 100vh;
         max-height: 100vh;

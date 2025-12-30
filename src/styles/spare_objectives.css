@@ -1,0 +1,36 @@
+.field-list{
+    height: 80%;
+}
+
+.field{
+    height: 40px;
+    padding: 4px 8px;
+    border-radius: 40px;
+    margin-top: 8px;
+    margin-bottom: 6px;
+    width: 100%;
+    background-color: #EFEFEF;
+    border: 1px solid #AAAAAA;
+}
+
+.field_error{
+    color: #FF6060;
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+.options_button_box{
+    width: calc( 100% - 32px );
+    position: absolute;
+    padding-bottom: 8px;
+    bottom: 0px;
+    text-align: right;
+}
+
+.saving_menu_title{
+    width: calc( 100% - 70px);
+}
+
+.saving_menu_button{
+    width:20px
+}

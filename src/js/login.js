@@ -37,6 +37,7 @@ function validator(){
 
 $("#signin_button").on("click", function(event){
     $(".field_error").html("");
+
     if(validator()){
         let req= UserRepo.authUser($("#email").val());
         req.onsuccess= function(){
@@ -44,7 +45,8 @@ $("#signin_button").on("click", function(event){
             console.log(req);
             let user= new User();
             user.fromObject(req.result);
-            
+            localStorage.setItem("loggedInUser", JSON.stringify(req.result));
+            localStorage.setItem("remember_me", $("#remember_me").prop('checked') +"");
             $("#login-form").submit();
 
         }
