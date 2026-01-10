@@ -4,6 +4,8 @@ import { Objective } from '../models/Objective';
 import { SavingRepo } from '../repos/saving_repository';
 import { Saving } from '../models/Savings';
 import { isNumber } from '../../utils/functions/functions'
+import { alertBox } from '../../utils/elements/alert_box';
+import { AlertButton } from '../../utils/classes/alert_button';
 var loggedInUser=JSON.parse(localStorage.getItem("loggedInUser"));
 
 
@@ -81,11 +83,21 @@ export class SavingController{
                     if(i!=-1){
                         SavingController.instance.objectiveList[i].montantAtteint;
                     }
+                    $("#close_funds").click();
                     SavingController.displayAllObjectives();
                 }
 
             }
         }
+    }
+
+    static deleteObjective(objective){
+        console.log(objective);
+        ObjectiveRepo.deleteObjective(objective.id);
+        console.log(objective);
+        let i= SavingController.instance.objectiveList.indexOf(objective);
+        SavingController.instance.objectiveList.splice(i,1);
+        this.displayAllObjectives();
     }
 
     static displayAllObjectives(){
@@ -121,13 +133,13 @@ export class SavingController{
                                             <span class="dropdown-item" id="add_funds_menu_button-${objective.id}" data-bs-toggle='offcanvas' data-bs-target='#offcanvas_add_funds' aria-controls='offcanvas_add_funds'>
                                                 Add funds
                                             </span>
-                                            <span class="dropdown-item" id="modify_objective_menu_button-${objective.id}" data-bs-toggle="offcanvas" data-bs-target="#offcanvas_new_goal" aria-control="offcanvas_new_goal">
+                                            <span class="dropdown-item" id="modify_objective_menu_button-${objective.id}" data-bs-toggle="offcanvas" data-bs-target="#offcanvas_new_goal" aria-controls="offcanvas_new_goal">
                                                 Modify this objective
                                             </span>
                                             <span class="dropdown-item" id="withdraw_funds_menu_button-${objective.id}">
                                                 Withdraw funds
                                             </span>
-                                            <span class="dropdown-item text-danger" id="delete_funds_menu_button-${objective.id}">
+                                            <span class="dropdown-item text-danger" id="delete_funds_menu_button-${objective.id}" data-bs-toggle="offcanvas" data-bs-target="#alert-box" aria-controls="alert-box">
                                                 Delete
                                             </span>
 
@@ -168,6 +180,28 @@ export class SavingController{
                     $("#offcanvas_goal_title").html("New Goal");
                     console.log("click on add funds button");
                     $("#submit_new_saving").off("click");
+                    $("#submit_new_saving").on("click",function(){
+                        console.log("click on add funds button" + objective.id);
+                        SavingController.addFunds(objective);
+                    });
+                })
+               
+                $(`#delete_funds_menu_button-${objective.id}`).on("click", function(){
+                    console.log(objective);
+                    alertBox(
+                        "Deleting",
+                        `Are you sure you want to delete
+                        <span class="more-info-alert"> If you delete this objective the amount of money you already saved will be saved in your no Purpose saving</span>`,
+                        [
+                            new AlertButton("Cancel","btn btn-custom-blue"),
+                            new AlertButton("Yes", "btn btn-danger", function(){
+                                console.log(objective);
+                                console.log("yes alert");
+                                SavingController.deleteObjective(objective);
+                            })
+                        ],
+                        true
+                    )
                     $("#submit_new_saving").on("click",function(){
                         console.log("click on add funds button" + objective.id);
                         SavingController.addFunds(objective);
@@ -265,7 +299,7 @@ export class SavingController{
                 "bi-clock-history",
                 "",
                 loggedInUser.email,
-                objective.montantAtteint == null ? 0 : objective.montantAtteint,
+                objective == null ? 0 : objective.montantAtteint,
                 "",
                 $("#goal_color").val(),
             );
@@ -285,6 +319,7 @@ export class SavingController{
                         }
                     }
                 }
+                $("#close_goal").click();
                 SavingController.displayAllObjectives()
             }
 

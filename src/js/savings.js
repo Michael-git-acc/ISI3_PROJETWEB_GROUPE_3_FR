@@ -10,6 +10,13 @@ import { SavingController } from './controllers/saving_controller';
 
 var loggedInUser=JSON.parse(localStorage.getItem("loggedInUser"));
 
+$("#cancel_saving_goal").on("click",function(){
+    $("#close_goal").click();
+});
+
+$("#cancel_saving_funds").on("click",function(){
+    $("#close_funds").click();
+});
 
 $("#submit_new_goal_form").on("click",function(){
     SavingController.saveNewGoal(null);

@@ -1,4 +1,5 @@
 import { resolve } from 'path'
+import { defineConfig } from 'vite'
 
 export default {
   root: resolve(__dirname, 'src'),
@@ -21,4 +22,6 @@ export default {
         },
      },
   },
+  base: "Fund-batch"
 }
+

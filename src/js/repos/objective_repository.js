@@ -34,4 +34,11 @@ export class ObjectiveRepo{
 
         return objectStore.clear();
     }
+
+    static deleteObjective(id){
+        let transaction= DatabaseProvider.instance.db.transaction("objective", "readwrite");
+        let objectStore= transaction.objectStore("objective");
+
+        objectStore.delete(id);
+    }
 }

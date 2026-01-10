@@ -55,7 +55,7 @@
     <div class="offcanvas offcanvas-start position-fixed top-50 start-50 translate-middle" id="offcanvas_new_goal">
         <div class="offcanvas-header">
             <h5 id="offcanvas_goal_title">New Goal</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="close"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="close" id="close_goal"></button>
         </div>
         <div class="offcanvas-body">
             <div class="new_goal_form">
@@ -91,7 +91,7 @@
                 </form>
                 
                 <div class="options_button_box">
-                    <button class="btn btn-danger">Cancel</button>
+                    <button class="btn btn-danger" id="cancel_saving_goal">Cancel</button>
                     <button class="btn btn-custom-blue" id="submit_new_goal_form">Add New Goal</button>
                 </div>
             </div>
@@ -100,7 +100,7 @@
     <div class="offcanvas offcanvas-start position-fixed top-50 start-50 translate-middle" id="offcanvas_add_funds">
         <div class="offcanvas-header">
             <h5>Add Funds</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="close"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="close" id="close_funds"></button>
         </div>
         <div class="offcanvas-body">
             <div class="new_goal_form">
@@ -120,12 +120,28 @@
                 </form>
                 
                 <div class="options_button_box bg-light">
-                    <button class="btn btn-warning" data-bs-dismiss="offcanvas" aria-label="close">Cancel</button>
+                    <button class="btn btn-warning" data-bs-dismiss="offcanvas" aria-label="close" id="cancel_saving_funds">Cancel</button>
                     <button class="btn btn-custom-blue" id="submit_new_saving">Add New Saving</button>
                 </div>
             </div>
         </div>
     </div>
-    
+    <div class="offcanvas position-fixed start-50 top-50 translate-middle" id="alert-box">
+        <div class="offcanvas-header">
+            <h5 id="alert-box-title">Deleting</h5>
+            <button class="btn-close" data-bs-dismiss="offcanvas" aria-label="close" id="alert-close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="alert_box" id="alert-content">
+                <div id="alert-message">
+                    
+                </div>
+                <div class="options_button_box bg-light" id="button_list">
+                    <button class="btn btn-warning" data-bs-dismiss="offcanvas" aria-label="close" id="cancel_saving_delete">Cancel</button>
+                    <button class="btn btn-danger" id="submit_new_saving">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
