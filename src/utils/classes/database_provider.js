@@ -1,5 +1,5 @@
 export class DatabaseProvider {
-    static openRequest = indexedDB.open("app_db",6);
+    static openRequest = indexedDB.open("app_db",7);
     static db;
     static instance= new DatabaseProvider();
     constructor() {
@@ -39,6 +39,11 @@ export class DatabaseProvider {
                     let objectiveStore5= DatabaseProvider.instance.db.createObjectStore("saving",{keyPath: 'id'});
                     let index5 = objectiveStore5.createIndex("user",'auteur',{unique:false});
                     objectiveStore5.createIndex("date","date",{unique:false});
+                    break;
+                case 6:
+                    let objectiveStore6= DatabaseProvider.instance.db.createObjectStore("transaction",{keyPath: 'id'});
+                    let index6 = objectiveStore5.createIndex("user",'auteur',{unique:false});
+                    objectiveStore6.createIndex("date","date",{unique:false});
                     break;
                 default:
                     alert('the current version isn\'t handled. Version number' + event.oldVersion);

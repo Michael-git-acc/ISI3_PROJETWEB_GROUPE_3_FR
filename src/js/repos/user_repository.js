@@ -11,7 +11,7 @@ export class UserRepo {
     static countUser(){
         let transaction= DatabaseProvider.instance.db.transaction("user","readonly");
         let userStore= transaction.objectStore("user");
-
+        
         return userStore.count();
     }
 
