@@ -42,7 +42,7 @@ export class DatabaseProvider {
                     break;
                 case 6:
                     let objectiveStore6= DatabaseProvider.instance.db.createObjectStore("transaction",{keyPath: 'id'});
-                    let index6 = objectiveStore5.createIndex("user",'auteur',{unique:false});
+                    let index6 = objectiveStore6.createIndex("user",'auteur',{unique:false});
                     objectiveStore6.createIndex("date","date",{unique:false});
                     break;
                 default:
