@@ -1,6 +1,4 @@
-import { Exception } from 'sass';
-import { DatabaseProvider } from '../../utils/classes/database_provider';
-import { User } from '../models/User';
+import { DatabaseProvider } from '../../utils/classes/database_provider.ks';
 
 export class UserRepo {
     tableName = "user";
