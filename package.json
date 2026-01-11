@@ -15,16 +15,18 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "build:css": "sass src/scss/scss/custom_colors.scss src/styles/css/custom_colors.css",
+    "build:css": "sass src/scss/custom_colors.scss src/styles/css/custom_colors.css",
     "build:vite": "vite build",
     "build": "npm run build:css && npm run build:vite",
     "start": "vite",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "postinstall": "chmod +x sass || true"
   },
   "dependencies": {
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.8",
-    "bootstrap-icons": "^1.13.1"
+    "bootstrap-icons": "^1.13.1",
+    "sass": "^1.97.2"
   },
   "devDependencies": {
     "jquery": "^3.7.1",
