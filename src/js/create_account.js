@@ -1,7 +1,7 @@
 import { UserRepo } from '../js/repos/user_repository'
 import { User } from '../js/models/User'
 import '../scss/create_account.scss';
-import $ from 'jquery'
+// import $ from 'jquery'
 import { DatabaseProvider } from '../utils/classes/database_provider';
 
 function validator(){

@@ -2,7 +2,7 @@ import '../scss/savings.scss'
 
 import { displayMenu } from '../js/menu';
 import { ObjectiveRepo } from './repos/objective_repository';
-import $ from 'jquery'
+// import $ from 'jquery'
 import { Objective } from './models/Objective';
 import { SavingRepo } from './repos/saving_repository';
 import { Saving } from './models/Savings';
