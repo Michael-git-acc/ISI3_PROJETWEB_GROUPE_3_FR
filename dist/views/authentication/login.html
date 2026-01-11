@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login</title>
+  <script type="module" crossorigin src="/Fund-batch/assets/login-BCA9QMtA.js"></script>
+  <link rel="modulepreload" crossorigin href="/Fund-batch/assets/user_repository-Didb240B.js">
+  <link rel="stylesheet" crossorigin href="/Fund-batch/assets/user_repository-BzWUFdyZ.css">
+  <link rel="stylesheet" crossorigin href="/Fund-batch/assets/login-BB71ui9w.css">
+</head>
+<body>
+    <div class="login-background">
+        <div class="vw-100 vh-100 background">
+            <div class="login-form">
+                <h1>Signup</h1>
+                <form action="/spare_objectives" id="login-form">
+                    <div class="field-list">
+                        <label for="email">Email</label><br/>
+                        <input type="email" id="email" name="name" class="field focus-ring" style="--bs-focus-ring-color:blue;"/><br/>
+                        <div class="field_error" id="email_error"></div>
+                        <label for="password">Password</label><br/>
+                        <input type="password" id="password" name="password" class="field"/><br/>
+                        <div class="field_error" id="password_error" ></div>
+                        <div>
+                            Remember me <input type="checkbox" name="remember_me" id="remember_me"/>
+                        </div>
+                    </div>                    
+                </form>
+                <button class="btn btn-custom-blue text-light w-100 rounded-5 mt-4" id="signin_button">Signup</button>
+                <div class="position-absolute bottom-0 mb-3" id="switch">
+                    Don't have an account <a href="/create_account"  class="text-custom-light-blue">click here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login</title>
+  <script type="module" crossorigin src="/Fund-batch/assets/create_account-CD7wyT50.js"></script>
+  <link rel="modulepreload" crossorigin href="/Fund-batch/assets/user_repository-Didb240B.js">
+  <link rel="stylesheet" crossorigin href="/Fund-batch/assets/user_repository-BzWUFdyZ.css">
+  <link rel="stylesheet" crossorigin href="/Fund-batch/assets/create_account-BB-g3306.css">
+</head>
+<body>
+    <div class="login-background">
+        <div class="vw-100 vh-100 background">
+            <div class="login-form">
+                <h1>Signup</h1>
+                <form action="" id="login-form">
+                    <div class="field-list">
+                        <div class="row row-cols-1 row-cols-md-2 g-md-2">
+                            <div class="col">
+                                <label for="name">Name</label><br/>
+                                <input type="text" id="name" name="name" class="field focus-ring" style="--bs-focus-ring-color:blue;"/><br/>  
+                                <div id="name_error" class="field_error"></div>  
+                            </div>
+                            <div class="col">
+                                <label for="firstname">Firstname</label><br/>
+                                <input type="text" id="firstname" name="firstname" class="field focus-ring" style="--bs-focus-ring-color:blue;"/><br/> 
+                                <div id="firstname_error" class="field_error"></div>  
+                            </div>
+                        </div>
+                        <label for="email">Email</label><br/>
+                        <input type="email" id="email" name="email" class="field focus-ring" style="--bs-focus-ring-color:blue;"/><br/>
+                        <div id="email_error" class="field_error"></div>  
+                        <label for="password">Password</label><br/>
+                        <input type="password" id="password" name="password" class="field"/><br/>
+                        <div id="password_error" class="field_error"></div>  
+                        <label for="confirm_password">Confirm assword</label><br/>
+                        <input type="password" id="confirm_password" name="confirm_password" class="field"/><br/>
+                        <div id="confirm_password_error" class="field_error"></div>  
+                    </div>
+                </form>
+                <button class="btn btn-custom-blue text-light w-100 rounded-5 mt-4" id="signup_button">Signup</button>
+                <div class="position-absolute bottom-0 mb-3" id="switch">
+                    Already have an account <a href="/login"  class="text-custom-light-blue">sign in here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
