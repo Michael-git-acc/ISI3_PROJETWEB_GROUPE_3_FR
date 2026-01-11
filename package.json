@@ -20,7 +20,7 @@
     "build": "npm run build:css && npm run build:vite",
     "start": "vite",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "postinstall": "chmod +x sass || true"
+    "postinstall": "chmod +x /node_modules/.bin/sass || true"
   },
   "dependencies": {
     "@popperjs/core": "^2.11.8",
