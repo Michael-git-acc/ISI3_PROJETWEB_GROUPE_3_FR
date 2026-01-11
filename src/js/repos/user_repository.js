@@ -1,4 +1,4 @@
-import { DatabaseProvider } from '../../utils/classes/database_provider.ks';
+import { DatabaseProvider } from '../../utils/classes/database_provider.js';
 
 export class UserRepo {
     tableName = "user";
