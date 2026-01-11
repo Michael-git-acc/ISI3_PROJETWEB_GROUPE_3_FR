@@ -31,6 +31,5 @@ export default {
         },
      },
   },
-  base: "/Fund-batch"
 }
 
