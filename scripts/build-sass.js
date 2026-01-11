@@ -15,8 +15,9 @@ try {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.writeFileSync(dest, result.css);
     console.log(`Wrote ${dest}`);
-    process.exit(0);
   }
+  process.exit(0);
+
 } catch (err) {
   console.error('Sass build failed:', err);
   process.exit(1);
