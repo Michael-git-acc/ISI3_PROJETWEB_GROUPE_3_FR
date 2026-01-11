@@ -15,11 +15,12 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "build:css": "sass src/scss/scss/custom_colors.scss src/styles/css/custom_colors.css",
+    "build:css": "node scripts/build-sass.js",
     "build:vite": "vite build",
     "build": "npm run build:css && npm run build:vite",
     "start": "vite",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "postinstall": "chmod +x sass || true"
   },
   "dependencies": {
     "@popperjs/core": "^2.11.8",
