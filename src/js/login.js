@@ -34,29 +34,30 @@ function validator(){
     return valid;
 
 }
+$(document).ready(function(){
+    $("#signin_button").on("click", function(event){
+        $(".field_error").html("");
 
-$("#signin_button").on("click", function(event){
-    $(".field_error").html("");
+        if(validator()){
+            let req= UserRepo.authUser($("#email").val());
+            req.onsuccess= function(){
+                console.log("user logged in:");
+                console.log(req);
+                let user= new User();
+                user.fromObject(req.result);
+                localStorage.setItem("loggedInUser", JSON.stringify(req.result));
+                localStorage.setItem("remember_me", $("#remember_me").prop('checked') +"");
+                $("#login-form").submit();
 
-    if(validator()){
-        let req= UserRepo.authUser($("#email").val());
-        req.onsuccess= function(){
-            console.log("user logged in:");
+            }
+
+            req.onerror= function(event){
+                console.log("can't log user");
+                event.stopPropagation();
+                console.log(false);
+            } 
+            
             console.log(req);
-            let user= new User();
-            user.fromObject(req.result);
-            localStorage.setItem("loggedInUser", JSON.stringify(req.result));
-            localStorage.setItem("remember_me", $("#remember_me").prop('checked') +"");
-            $("#login-form").submit();
-
         }
-
-        req.onerror= function(event){
-            console.log("can't log user");
-            event.stopPropagation();
-            console.log(false);
-        } 
-        
-        console.log(req);
-    }
+    });
 });
