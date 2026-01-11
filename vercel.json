@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/login", "destination": "/authentication/login.html"},
+    { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
+  ]
+}
