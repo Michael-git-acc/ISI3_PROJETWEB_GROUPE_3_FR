@@ -14,8 +14,8 @@ export class TransactionRepo{
         transactionStore.put(revenu.toObject());
         
         userIndex.put(user.toObject());
-
+    
     }
 
-    
+
 }
