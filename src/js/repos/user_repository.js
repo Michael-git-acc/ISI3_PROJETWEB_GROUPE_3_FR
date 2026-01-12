@@ -21,7 +21,7 @@ export class UserRepo {
         return index.get(email);
     }
 
-    static addUser(user){
+    static addUser(user, callback){
         let req1=  UserRepo.countUser();
         req1.onsuccess = function(){
             user.id = req1.result+1;
@@ -31,6 +31,7 @@ export class UserRepo {
             let req= users.put(user.toObject());
             console.log(user.toObject());
             req.onsuccess= function(){
+                callback();
                 console.log("User created succesfully");
                 console.log(req);
             }

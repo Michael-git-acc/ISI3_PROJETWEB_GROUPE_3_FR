@@ -58,7 +58,17 @@ $("#signup_button").on("click", function(event){
                 $("#password").val(),
                 "",
                 0
-            )
+            ),
+            function(){
+                const toastTrigger = document.getElementById('liveToastBtn')
+                const toastLiveExample = document.getElementById('liveToast')
+                $("#toast_body").html(`Welcome ${$("#name").val() + " " + $("#firstname").val()}`);
+                
+                if (toastTrigger) {
+                    const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample)
+                    toastBootstrap.show()
+                }
+            }
         );
 
         console.log(res);
