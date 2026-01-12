@@ -499,8 +499,3 @@ export class TransactionController {
 }
 
 // Initialize on page load
-$(document).ready(function() {
-    if (typeof TransactionController !== 'undefined') {
-        TransactionController.fetchAllTransactions();
-    }
-});
