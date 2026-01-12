@@ -13,102 +13,240 @@
   
 
   <title>Profile</title>
-
   <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      font-family: 'Segoe UI', sans-serif;
-      background-color: #f7f8fa;
-    }
 
-    .sidebar {
-      background-color: #1f2937;
-      color: white;
-      height: 100vh;
-      padding: 30px 20px;
-      border-right: 2px solid #e5e7eb;
-    }
+ 
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f7f8fa;
+}
 
-    .main-content {
-      padding-top: 12px;
-      padding-left: 12px;  
-      padding-right: 12px;
-    }
 
-   
-    .profile-card {
-      background-color: white;
-      border-radius: 24px;
-      padding: 24px;
-      width: 200px;
-      height: 380px;
-      margin-left: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-sizing: border-box; 
-    }
+.sidebar {
+  background-color: #1f2937;
+  color: white;
+  height: 100vh;
+  padding: 30px 20px;
+  border-right: 2px solid #e5e7eb;
+  flex-shrink: 0; 
+}
 
-    .profile-card img {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-bottom: 15px;
-    }
+.main-content {
+  padding: 12px;
+  flex: 1; 
+  box-sizing: border-box;
+}
 
-    .cadre {
-      background-color: #87CEEB; 
-      border: 2px solid #333;
-      margin-bottom: 10px; 
-    }
 
-    .cadre1 {
-      min-height: 400px; 
-      
-      width: 200px;
-      overflow: hidden;
-      flex-direction: column;
-      justify-content: flex-start;
-    }
+.profile-card {
+  background-color: white;
+  border-radius: 24px;
+  padding: 24px;
+  width: 100%;
+  max-width: 280px; 
+  height: auto; 
+  margin: 20px auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box; 
+}
 
-    .cadre1 img {
-      width: 80px;
-      height: 80px;
-      object-fit: cover; 
-    }
+.profile-card img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+.cadre {
+  background-color: #87CEEB; 
+  border: 2px solid #333;
+  margin-bottom: 10px; 
+  box-sizing: border-box;
+}
 
-    .cadre2 {
-      min-height: 90px;
-      width: 200px;
-    }                    
+.cadre1 {
+  min-height: 400px; 
+  width: 100%;
+  max-width: 250px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
 
-    .cadre3 { 
-      min-height: 250px;
-      height: auto;
-    }   
+.cadre1 img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover; 
+}
 
-    .cadre4 { 
-      height: 200px;
-      height: auto; 
-      box-sizing: border-box; 
-    }                     
+.cadre2 {
+  min-height: 90px;
+  width: 100%;
+  max-width: 250px;
+}
 
-    .cadre5 { height: 150px; } 
+.cadre3 { 
+  min-height: 250px;
+  height: auto;
+}   
 
-    
 
-    .page-header {
-      margin-top: 6px;
-      margin-bottom: 12px; 
-    }
 
-    .page-title {
-      line-height: 1;
-    }
+
+.page-header {
+  margin-top: 6px;
+  margin-bottom: 12px; 
+}
+
+.page-title {
+  line-height: 1;
+}
+
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 220px; 
+  }
+  .profile-card {
+    max-width: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+  .sidebar {
+    width: 180px;
+    padding: 20px 10px;
+  }
+  .profile-card {
+    max-width: 100%;
+    margin: 10px auto;
+  }
+  .cadre1, .cadre2 {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 2px solid #e5e7eb;
+  }
+  .main-content {
+    padding: 8px;
+  }
+  .profile-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .profile-card img {
+    width: 60px;
+    height: 60px;
+  }
+}
+ .page {
+  min-height: 200px;
+  display: none; 
+  text-align: center;
+  height: 100%; 
+}
+.page.active {
+  display: block; 
+}
+
+.nav-dot {
+  width: 8px; 
+  height: 8px;
+  cursor: pointer;
+  background-color: #6c757d;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+.nav-dot.active {
+  opacity: 1 !important;
+}
+
+.cadre4, .cadre5 {
+  min-height: 220px;      
+  height: 220px;           
+  box-sizing: border-box;
+}
+
+
+.cadre5 {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.content-area {
+  width: 100%;
+  flex: 1;                  
+  overflow: hidden;
+  display: flex;
+}
+
+
+.image-wrapper { 
+  width: 100%; 
+  height: calc(100% - 40px); 
+  overflow: hidden; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+}
+
+
+.imgCadre { 
+  width: 100%;              
+  height: 100%;              
+  border-radius: 8px;
+  object-fit: cover;         
+  display: block;
+}
+
+.dots {
+  height: 40px;              
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  position: absolute;        
+  bottom: 6px;               
+  left: 0;
+  right: 0;
+}
+
+body.dark-mode {
+  background-color: #121212;   
+  color: #e0e0e0;             
+}
+
+body.dark-mode .bg-white {
+  background-color: #1e1e1e !important;
+}
+
+body.dark-mode .text-muted {
+  color: #b0b0b0 !important;
+}
+
+
   </style>
 </head>
 <body>
@@ -133,7 +271,9 @@
       <div class="col-md-9 col-lg-10 main-content bg-custom-light-gray">
         <div class="page-header d-flex justify-content-between align-items-center px-2">
           <h4 class="fw-bold mb-0 page-title">Profile</h4>
-          <i class="bi bi-bell-fill text-primary fs-4"></i>
+          <button id="notBtn" style="border: none;">
+          <i class="bi bi-bell-fill text-primary fs-4" id="notifIcon"></i>
+          </button>
         </div>
 
         <div class="row gx-4 gy-3">
@@ -149,17 +289,16 @@
               <p class="text-muted mb-4">Product Designer • Premium Member</p>
 
               <div class="d-flex justify-content-between mb-4">
-                <div class="bg-light rounded-4 px-2 py-2 text-center" style="width: 45%;">
-                  <small class="text-muted">Monthly <br> Budget</small><br>
-                  <strong class="text-dark">$4,300</strong>
-                </div>
-                <div class="bg-light rounded-4 px-2 py-2 text-center" style="width: 45%;">
-                  <small class="text-muted">Savings</small><br>
-                  <strong class="text-success">$12.5k</strong>
-                </div>
+
+<div class="bg-primary rounded-4 px-2 py-2 text-center" style="width: 100%;">
+  <small class="text-muted">BALANCE </small><br>
+  <strong class="text-dark" id="userBalance"> </strong>
+</div>
+
+
               </div>
 
-              <button class="btn btn-outline-danger rounded-24 mx-auto d-flex align-items-center justify-content-center gap-2 fs-30" style="width: 150px;">
+              <button class="btn btn-outline-danger rounded-24 mx-auto d-flex align-items-center justify-content-center gap-2 fs-30" id="dBtn" style="width: 150px;">
                 <i class="bi bi-box-arrow-right fs-30"></i>
                 Sign Out
               </button>
@@ -172,112 +311,149 @@
               </div>
               <h6 class="fw-bold mb-1 text-start">Upgrade to Pro</h6>
               <p class="small mb-3 text-start">Get more insights</p>
-              <a href="#" class="btn btn-light fw-semibold text-primary w-100 btn-sm" >
+              
+              <button class="btn btn-light fw-semibold text-primary w-100 btn-sm" id="planBtn" >
                 View Plans
-              </a>
+              
+              </button>
             </div>
           </div>
 
           
           <div class="col-md-6 d-flex flex-column gap-3">
             <!-- Cadre 3 -->
-            <div class="cadre cadre3 rounded-4 bg-white p-4 shadow-sm position-relative" style="min-height: 250px;">
-              <a href="#" class="position-absolute top-0 end-0 m-3 text-decoration-none text-primary fw-semibold">
-                <i class="bi bi-pencil-square me-1"></i>Edit
-              </a>
-              <h5 class="fw-bold mb-4">Personal Info</h5>
+           <div class="cadre cadre3 rounded-4 bg-white p-4 shadow-sm position-relative" style="min-height: 250px;">
+  <!-- Bouton Edit -->
+  <button id="editBtn" class="btn btn-link position-absolute top-0 end-0 m-3 text-primary fw-semibold">
+    <i class="bi bi-pencil-square me-1"></i>Edit
+  </button>
 
-              <div class="mb-3">
-                <label class="form-label mb-1">Full Name</label>
-                <div class="input-group input-group-sm">
-                  <span class="input-group-text bg-light border-0">
-                    <i class="bi bi-person-fill text-secondary"></i>
-                  </span>
-                  <input type="text" class="form-control bg-light border-0" value="Ronan Poolman">
-                </div>
-              </div>
+  <h5 class="fw-bold mb-4">Personal Info</h5>
 
-              <div class="row g-3">
-                <div class="col-md-6">
-                  <label class="form-label mb-1">Email Address</label>
-                  <div class="input-group input-group-sm">
-                    <span class="input-group-text bg-light border-0">
-                      <i class="bi bi-envelope-fill text-secondary"></i>
-                    </span>
-                    <input type="email" class="form-control bg-light border-0" value="ronan.poolman@fundbatch.com">
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <label class="form-label mb-1">Phone Number</label>
-                  <div class="input-group input-group-sm">
-                    <span class="input-group-text bg-light border-0">
-                      <i class="bi bi-telephone-fill text-secondary"></i>
-                    </span>
-                    <input type="tel" class="form-control bg-light border-0" value="+658 96 21 51">
-                  </div>
-                </div>
-              </div>
-            </div>
+  <!-- Full Name -->
+  <div class="mb-3">
+   <label class="form-label mb-1"> <strong>Full Name</strong></label>
+<div class="input-group input-group-sm">
+  <span class="input-group-text bg-light border-0">
+    <i class="bi bi-person-fill text-secondary"></i>
+  </span>
+  <input type="text" id="userFull" class="form-control bg-light border-0" readonly>
+</div>
+
+<!-- Email + Phone -->
+<div class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label mb-1"><strong>Email Address</strong></label>
+    <div class="input-group input-group-sm">
+      <span class="input-group-text bg-light border-0">
+        <i class="bi bi-envelope-fill text-secondary"></i>
+      </span>
+      <input type="email" id="userEmail" class="form-control bg-light border-0" readonly>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label mb-1"><strong>Phone Number</strong></label>
+    <div class="input-group input-group-sm">
+      <span class="input-group-text bg-light border-0">
+        <i class="bi bi-telephone-fill text-secondary"></i>
+      </span>
+      <input type="tel" id="userPhone" class="form-control bg-light border-0" readonly>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
 
             <!-- Ligne avec cadre 4 et 5 -->
             <div class="row g-3">
               <div class="col-md-6">
                 <div class="cadre cadre4 rounded-4 bg-white p-3 shadow-sm small" style="min-height:220px;">
-                  <h6 class="fw-bold mb-3 fs-6">Settings</h6>
-                  <div class="d-flex justify-content-between align-items-center mb-2">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-bell-fill text-muted fs-6 me-2"></i>
-                      <div>
-                        <div class="fw-semibold">Notifications</div>
-                        <small class="text-muted">Manage alerts & push</small>
-                      </div>
-                    </div>
-                    <i class="bi bi-chevron-right text-muted fs-6"></i>
-                  </div>
-                  <div class="d-flex justify-content-between align-items-center mb-2">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-shield-lock-fill text-muted fs-6 me-2 d-flex align-items-center"></i>
-                      <div>
-                        <div class="fw-semibold">Security</div>
-                        <small class="text-muted">FaceID, Password</small>
-                      </div>
-                    </div>
-                    <i class="bi bi-chevron-right text-muted fs-6"></i>
-                  </div>
-                  <div class="d-flex justify-content-between align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-moon-fill text-muted fs-6 me-2"></i>
-                      <div>
-                        <div class="fw-semibold">Dark Mode</div>
-                        <small class="text-muted">Switch appearance</small>
-                      </div>
-                    </div>
-                    <div class="form-check form-switch m-0">
-                      <input class="form-check-input" type="checkbox" id="darkModeSwitch">
-                    </div>
-                  </div>
-                </div>
-              </div>
-               <!--  cadre  5 -->
+  <h6 class="fw-bold mb-3 fs-6">Settings</h6>
 
-              <div class="col-md-6">
-                <div class="cadre cadre5 rounded-4 bg-white p-3 shadow-sm d-flex flex-column justify-content-between small" style="min-height:220px;">
-                  <div class="d-flex justify-content-between align-items-center mb-2 mt-3">
-                    <h6 class="fw-bold mb-0 small text-align-center">THANKS FOR YOU FIDELITY</h6>
-                  
-                  
-                  </div>
-                  
-                    <div class="d-flex justify-content-center mb-2">
-                     
-                     <i class="bi bi-emoji-smile-fill text-align-center fs-3 text-primary"></i>
-                    </div>
-                   
-            <div class="d-flex justify-content-center gap-2 mt-2">
-              <span class="rounded-circle bg-secondary" style="width: 6px; height: 6px;"></span>
-             <span class="rounded-circle bg-secondary opacity-50" style="width: 6px; height: 6px;"></span>
-                      <span class="rounded-circle bg-secondary opacity-50" style="width: 6px; height: 6px;"></span>
-                    </div>
+  <!-- Notifications -->
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <div class="d-flex align-items-center">
+       <button class="btn btn-light btn-sm me-2 p-1" id="securityBtn">
+        <i class="bi bi-bell-fill text-muted fs-6"></i>
+        </button>
+      <div>
+        <div class="fw-semibold">Notifications</div>
+        <small class="text-muted">Manage alerts & push</small>
+      </div>
+    </div>
+      <button class="btn btn-light btn-sm me-2 p-1" id="notifBtn">
+    <i class="bi bi-chevron-right text-muted fs-6"></i>
+    </button>
+  </div>
+
+  <!-- Security -->
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <div class="d-flex align-items-center">
+      <button class="btn btn-light btn-sm me-2 p-1" id="securityBtn">
+        <i class="bi bi-shield-lock-fill text-muted fs-6"></i>
+      </button>
+      <div>
+        <div class="fw-semibold">Security</div>
+        <small class="text-muted"> Password</small>
+      </div>
+    </div>
+     <button class="btn btn-light btn-sm me-2 p-1" id="notifBtn">
+    <i class="bi bi-chevron-right text-muted fs-6"></i>
+    </button>
+  </div>
+
+  <!-- Dark Mode -->
+  <div class="d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-moon-fill text-muted fs-6 me-2"></i>
+      <div>
+        <div class="fw-semibold">Dark Mode</div>
+        <small class="text-muted">Switch appearance</small>
+      </div>
+    </div>
+    <div class="form-check form-switch m-0">
+      <input class="form-check-input" type="checkbox" id="darkModeSwitch">
+    </div>
+  </div>
+
+     </div>
+   </div>
+       <!--  cadre  5 -->
+
+        <div class="col-md-6">
+        <div class="cadre cadre5 rounded-4 bg-white p-3 shadow-sm d-flex flex-column justify-content-between small" style="min-height:220px;">
+  <div id="contentArea"> 
+    <!-- Page 1 -->
+    <div class="page active"> 
+      <div class="image-wrapper">
+        <img src="../profile/image/cadre2.png" class="imgCadre" alt="Photo personne"> 
+      </div>
+    </div> 
+
+    <!-- Page 2 --> 
+    <div class="page"> 
+      <div class="image-wrapper">
+        <img src="../profile/image/cadre3.png" class="imgCadre" alt="Photo carte"> 
+      </div>
+    </div> 
+
+    <!-- Page 3 --> 
+    <div class="page"> 
+      <div class="image-wrapper">
+        <img src="../profile/image/cadre 4.png" class="imgCadre" alt="Autre contenu">
+      </div>
+    </div>
+  </div>
+
+  <!-- Cercles en bas du cadre -->
+  <div class="dots d-flex justify-content-center gap-2 mt-2"> 
+    <span class="nav-dot rounded-circle active" data-index="0"></span>
+    <span class="nav-dot rounded-circle" data-index="1"></span> 
+    <span class="nav-dot rounded-circle" data-index="2"></span> 
+  </div>
+</div>
+
                   </div>
                 </div>
               </div>

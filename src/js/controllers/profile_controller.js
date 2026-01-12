@@ -1,13 +1,17 @@
-import $ from 'jquery'
+import $ from 'jquery';
 
-let loggedInUser= JSON.parse(localStorage.getItem("loggedInUser"));
+export class ProfileController {
+    constructor() {}
 
-export class ProfileController{
-    constructor(){
-
+    static initPage(user) {
+        if (user) {
+            $("#userName").html(`${user.name} ${user.firstname}`);
+            $("#userFull").val(`${user.name} ${user.firstname}`);
+            $("#userEmail").val(user.email);
+            $("#userPhone").val(user.phone);
+            
+                $("#userBalance").text(`FCFA ${user.balance}`);
+            }
+        }
     }
 
-    static initPage(){
-        $("#userName").html(`${loggedInUser.name} ${loggedInUser.firstname}`);
-    }
-}
