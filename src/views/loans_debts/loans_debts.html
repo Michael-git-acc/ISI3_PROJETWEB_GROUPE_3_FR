@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prêts & Dettes - Portfolio Manager</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f7f9fc;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      z-index: -1;
+    }
+    .circle-red {
+      width: 180px;
+      height: 180px;
+      background: #f24c4c;
+      top: -130px;
+      left: 70px;
+    }
+    .circle-blue {
+      width: 140px;
+      height: 140px;
+      background: #3f7df4;
+      top: -40px;
+      right: -40px;
+    }
+    .circle-orange {
+      width: 90px;
+      height: 90px;
+      background: #f5a000;
+      top: 20px;
+      left: -40px;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      border: none;
+      border-radius: 1.25rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-bottom: 1rem;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+    }
+
+    .left {
+      border-left: 5px solid #f24c4c !important;
+    }
+    .right {
+      border-left: 5px solid #1bbf83 !important;
+    }
+
+    .filter-btn {
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 14px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+
+    .filter-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .filter-btn:hover {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .floating-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #0f172a;
+      color: #fff;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      cursor: pointer;
+      transition: transform 0.3s, background-color 0.3s;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+
+    .floating-btn:hover {
+      transform: scale(1.1);
+      background: #1e293b;
+    }
+
+    .financial-card {
+      background: #0f172a;
+      color: #fff;
+      height: 100%;
+    }
+
+    .action-btn {
+      padding: 4px 12px;
+      font-size: 12px;
+      border-radius: 20px;
+      margin-left: 8px;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .action-btn:hover {
+      opacity: 0.8;
+    }
+
+    .modal-content {
+      border-radius: 1.25rem;
+      border: none;
+    }
+
+    .form-control, .form-select {
+      border-radius: 12px;
+      padding: 12px 16px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1);
+    }
+
+    .progress-bar {
+      border-radius: 3px;
+    }
+
+    #searchInput {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239ca3af' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 20px;
+      padding-right: 50px;
+    }
+
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 200px;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #0f172a;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #6b7280;
+    }
+
+    .empty-state i {
+      font-size: 48px;
+      margin-bottom: 16px;
+      color: #d1d5db;
+    }
+
+    .cursor-pointer {
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1055;
+      min-width: 250px;
+    }
+
+    .status-badge {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+    }
+
+    .loan-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loan-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+    }
+
+    .loan-card.payable::before {
+      background: #f24c4c;
+    }
+
+    .loan-card.receivable::before {
+      background: #1bbf83;
+    }
+    
+    .progress {
+      height: 8px;
+      border-radius: 4px;
+      background-color: #e9ecef;
+    }
+    
+    .progress-bar {
+      border-radius: 4px;
+    }
+    
+    .bg-danger-subtle {
+      background-color: rgba(220, 53, 69, 0.1) !important;
+    }
+    
+    .bg-success-subtle {
+      background-color: rgba(25, 135, 84, 0.1) !important;
+    }
+    
+    .bg-primary-subtle {
+      background-color: rgba(13, 110, 253, 0.1) !important;
+    }
+    
+    .bg-warning-subtle {
+      background-color: rgba(255, 193, 7, 0.1) !important;
+    }
+
+    .history-filter-btn {
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+      background: #f1f5f9;
+      border: none;
+      transition: all 0.3s;
+    }
+
+    .history-filter-btn.active {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .history-item {
+      transition: background-color 0.2s;
+    }
+
+    .history-item:hover {
+      background-color: #f8fafc;
+    }
+
+    .report-stat-card {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .report-stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .view-history-link {
+      color: #6b7280;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .view-history-link:hover {
+      color: #0f172a;
+    }
+
+    .modal-xl {
+      max-width: 900px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Toast pour notifications -->
+<div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+<!-- Modale pour ajouter/modifier un prêt -->
+<div class="modal fade" id="loanModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="modalTitle">Nouveau Prêt</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="loanForm">
+          <input type="hidden" id="loanId">
+          
+          <div class="mb-3">
+            <label class="form-label">Titre *</label>
+            <input type="text" class="form-control" id="loanTitle" required placeholder="Ex: Prêt voiture">
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label">Description *</label>
+            <input type="text" class="form-control" id="loanDescription" required placeholder="Ex: Achat d'une voiture d'occasion">
+          </div>
+          
+          <div class="row mb-3">
+            <div class="col-6">
+              <label class="form-label">Montant total ($) *</label>
+              <input type="number" class="form-control" id="loanTotalAmount" min="0" step="0.01" required placeholder="2200.00">
+            </div>
+            <div class="col-6">
+              <label class="form-label">Montant payé ($) *</label>
+              <input type="number" class="form-control" id="loanAmountPaid" min="0" step="0.01" required placeholder="1100.00">
+            </div>
+          </div>
+          
+          <div class="row mb-3">
+            <div class="col-6">
+              <label class="form-label">Type *</label>
+              <select class="form-select" id="loanType" required>
+                <option value="payable">Dette (Je dois)</option>
+                <option value="receivable">Créance (On me doit)</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Date d'échéance *</label>
+              <input type="date" class="form-control" id="loanDueDate" required>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label">Créancier / Débiteur</label>
+            <input type="text" class="form-control" id="loanCreditor" placeholder="Ex: Banque ABC">
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label">Taux d'intérêt (%)</label>
+            <input type="number" class="form-control" id="loanInterestRate" min="0" max="100" step="0.1" placeholder="5.0">
+          </div>
+          
+          <input type="hidden" id="loanStatus" value="unpaid">
+          
+          <div class="alert alert-info">
+            <small>
+              <i class="bi bi-info-circle"></i> Le statut sera automatiquement calculé en fonction du montant payé et de la date d'échéance.
+            </small>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-dark" id="saveLoanBtn">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modale de paiement -->
+<div class="modal fade" id="paymentModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold">Add Payment</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="paymentLoanId">
+        <div class="text-center mb-3">
+          <p class="mb-1 text-muted">Loan:</p>
+          <h6 class="fw-bold" id="paymentLoanTitle">-</h6>
+          <p class="mb-0">Remaining: <strong id="paymentRemaining">$0.00</strong></p>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Payment Amount ($)</label>
+          <input type="number" class="form-control" id="paymentAmount" min="0.01" step="0.01" required placeholder="0.00">
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-success" id="savePaymentBtn">
+          <i class="bi bi-check-circle me-1"></i>Record Payment
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modale de rapport -->
+<div class="modal fade" id="reportModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold"><i class="bi bi-graph-up me-2"></i>Financial Report</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <!-- Dettes -->
+          <div class="col-md-6">
+            <div class="report-stat-card border-start border-4 border-danger">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-muted">Total Debts (Payable)</span>
+                <i class="bi bi-arrow-up-right text-danger"></i>
+              </div>
+              <div class="report-stat-value text-danger" id="reportTotalPayables">$0.00</div>
+              <div class="d-flex justify-content-between mt-2">
+                <small class="text-muted">Paid: <span id="reportPayablesPaid">$0.00</span></small>
+                <span class="badge bg-danger-subtle text-danger" id="reportPayablesPercentage">0%</span>
+              </div>
+              <div class="progress mt-2" style="height: 6px;">
+                <div class="progress-bar bg-danger" id="payablesProgressBar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Créances -->
+          <div class="col-md-6">
+            <div class="report-stat-card border-start border-4 border-success">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-muted">Total Credits (Receivable)</span>
+                <i class="bi bi-arrow-down text-success"></i>
+              </div>
+              <div class="report-stat-value text-success" id="reportTotalReceivables">$0.00</div>
+              <div class="d-flex justify-content-between mt-2">
+                <small class="text-muted">Received: <span id="reportReceivablesPaid">$0.00</span></small>
+                <span class="badge bg-success-subtle text-success" id="reportReceivablesPercentage">0%</span>
+              </div>
+              <div class="progress mt-2" style="height: 6px;">
+                <div class="progress-bar bg-success" id="receivablesProgressBar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Échéance proche -->
+          <div class="col-md-6">
+            <div class="report-stat-card border-start border-4 border-warning">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-muted">Due Soon (7 days)</span>
+                <i class="bi bi-clock text-warning"></i>
+              </div>
+              <div class="report-stat-value text-warning" id="reportDueSoon">$0.00</div>
+              <small class="text-muted" id="reportDueSoonCount">0 loan(s)</small>
+            </div>
+          </div>
+          
+          <!-- En retard -->
+          <div class="col-md-6">
+            <div class="report-stat-card border-start border-4 border-danger">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-muted">Overdue</span>
+                <i class="bi bi-exclamation-triangle text-danger"></i>
+              </div>
+              <div class="report-stat-value text-danger" id="reportOverdue">$0.00</div>
+              <small class="text-muted" id="reportOverdueCount">0 loan(s)</small>
+            </div>
+          </div>
+          
+          <!-- Balance nette -->
+          <div class="col-12">
+            <div class="report-stat-card bg-dark text-white">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <span class="text-white-50">Net Balance</span>
+                  <p class="mb-0 small text-white-50">(Receivables - Payables)</p>
+                </div>
+                <div class="report-stat-value" id="reportNetBalance">$0.00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modale d'historique -->
+<div class="modal fade" id="historyModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold"><i class="bi bi-clock-history me-2"></i>History</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Filtres d'historique -->
+        <div class="d-flex gap-2 mb-4">
+          <button class="btn history-filter-btn active" data-filter="all">All</button>
+          <button class="btn history-filter-btn" data-filter="payments">Payments</button>
+          <button class="btn history-filter-btn" data-filter="modifications">Modifications</button>
+        </div>
+        
+        <!-- Conteneur d'historique -->
+        <div id="historyContainer">
+          <!-- Le contenu sera généré dynamiquement -->
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cercles décoratifs -->
+<div class="circle circle-red d-md-none"></div>
+<div class="circle circle-blue d-md-none"></div>
+<div class="circle circle-orange d-md-none"></div>
+
+<!-- Contenu principal -->
+<div class="container p-3">
+  <!-- En-tête -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center gap-3">
+      <div class="rounded-circle bg-light p-2 cursor-pointer" onclick="window.history.back()">
+        <i class="bi bi-arrow-left"></i>
+      </div>
+      <h4 class="fw-bold mb-0">Prêts & Dettes</h4>
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+      <div class="rounded-circle bg-light p-2 cursor-pointer" id="notificationsBtn">
+        <i class="bi bi-bell"></i>
+      </div>
+      <img src="https://i.pravatar.cc/40" class="rounded-circle">
+    </div>
+  </div>
+
+  <!-- Barre de recherche -->
+  <input type="text" id="searchInput" class="form-control rounded-pill mb-4" 
+         placeholder="Rechercher un prêt...">
+
+  <!-- Statistiques -->
+  <div class="row g-3 mb-5">
+    <div class="col-6 col-md-4">
+      <div class="card shadow-sm left">
+        <div class="p-3">
+          <div class="rounded-circle bg-danger-subtle text-danger d-inline-block p-2 mb-2">
+            <i class="bi bi-arrow-up-right"></i>
+          </div>
+          <p class="text-muted mb-0">Total Dettes</p>
+          <h4 class="fw-bold" id="totalPayables">$0.00</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4">
+      <div class="card shadow-sm right">
+        <div class="p-3">
+          <div class="rounded-circle bg-success-subtle text-success d-inline-block p-2 mb-2">
+            <i class="bi bi-arrow-down"></i>
+          </div>
+          <p class="text-muted mb-0">Total Créances</p>
+          <h4 class="fw-bold" id="totalReceivables">$0.00</h4>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte de santé financière -->
+    <div class="d-none d-md-block col-md-4">
+      <div class="card shadow-sm financial-card">
+        <div class="p-3 d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="fw-bold">Santé Financière</h5>
+            <small id="healthText">Chargement...</small>
+            <div class="mt-3">
+              <span class="badge bg-light text-dark rounded-pill cursor-pointer" id="viewReportBtn">Voir Rapport</span>
+            </div>
+          </div>
+          <div class="rounded-circle border border-3 d-flex align-items-center justify-content-center"
+               style="width:60px;height:60px; border-color: #f5a000 !important; color: #f5a000;" id="healthPercentage">
+            0%
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filtres -->
+  <div class="d-flex gap-2 mb-4 overflow-auto">
+    <button class="btn filter-btn active" data-filter="all">Tous</button>
+    <button class="btn filter-btn" data-filter="active">Actifs</button>
+    <button class="btn filter-btn" data-filter="payable">Dettes</button>
+    <button class="btn filter-btn" data-filter="receivable">Créances</button>
+    <button class="btn filter-btn" data-filter="due_soon">Échéance proche</button>
+    <button class="btn filter-btn" data-filter="overdue">En retard</button>
+  </div>
+
+  <!-- En-tête des prêts actifs avec View History -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold mb-0">Mes Prêts & Dettes</h5>
+    <a href="#" class="view-history-link" id="viewHistoryBtn">
+      <i class="bi bi-clock-history me-1"></i>View History
+    </a>
+  </div>
+
+  <!-- Conteneur des prêts -->
+  <div id="loansContainer" class="row g-3">
+    <div class="col-12">
+      <div class="loading">
+        <div class="spinner"></div>
+        <span class="ms-3">Chargement des prêts...</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bouton flottant pour ajouter -->
+<div class="floating-btn" id="addLoanBtn">+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script type="module">
+    import { LoanController } from '../../js/controllers/loan_controller.js';
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        try {
+            const controller = new LoanController();
+            window.loanController = controller;
+            console.log('LoanController initialisé avec succès');
+        } catch (error) {
+            console.error('Erreur d\'initialisation:', error);
+            alert('Erreur de chargement de l\'application');
+        }
+    });
+    
+    window.resetLoansData = async function() {
+        if (!confirm('Voulez-vous vraiment réinitialiser toutes les données?')) return;
+        
+        try {
+            const request = indexedDB.open("app_db", 8);
+            request.onsuccess = async function(event) {
+                const db = event.target.result;
+                const transaction = db.transaction(["loans", "loan_history"], "readwrite");
+                await transaction.objectStore("loans").clear();
+                if (db.objectStoreNames.contains("loan_history")) {
+                    await transaction.objectStore("loan_history").clear();
+                }
+                
+                alert('Données réinitialisées');
+                if (window.loanController) {
+                    await window.loanController.loadLoans();
+                    await window.loanController.loadHistory();
+                    window.loanController.displayLoans();
+                }
+            };
+        } catch (error) {
+            console.error('Erreur de réinitialisation:', error);
+        }
+    };
+</script>
+</body>
+</html>
