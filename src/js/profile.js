@@ -1,6 +1,8 @@
 import { ProfileController } from "./controllers/profile_controller.js";
 import $ from 'jquery';
 import { User } from "./models/User.js";
+import { displayMenu } from "./menu.js";
+import "../scss/profile.scss"
 
 $(document).ready(function() {
     const raw = localStorage.getItem("loggedInUser");
@@ -88,9 +90,11 @@ $(document).ready(function() {
   });
 });
 $(document).ready(function() {
+  displayMenu();
   $("#dBtn").on("click", function(e) {
     e.preventDefault(); 
     // Redirection vers la page de login
+    localStorage.setItem("loggedInUser", null)
     window.location.href = "../authentication/login.html";
   });
 });

@@ -10,6 +10,10 @@ import { SavingController } from './controllers/saving_controller';
 
 var loggedInUser=JSON.parse(localStorage.getItem("loggedInUser"));
 
+if(!loggedInUser){
+    window.location.href = "../authentication/login.html";
+}
+
 $("#cancel_saving_goal").on("click",function(){
     $("#close_goal").click();
 });

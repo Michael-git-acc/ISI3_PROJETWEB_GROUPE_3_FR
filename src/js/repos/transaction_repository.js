@@ -15,12 +15,6 @@ export class TransactionRepo{
 
         transactionStore.put(revenu.toObject());
         userIndex.put(user.toObject());
-<<<<<<< HEAD
-    
-    }
-
-
-=======
 
         transaction.oncomplete= function(){
             callback();
@@ -72,5 +66,4 @@ export class TransactionRepo{
         //     console.error("Erreur lors de la récupération des transactions :", event);
         // };
     }
->>>>>>> ce734ce676382e9804a97f5b22f389ea2ecbb407
 }

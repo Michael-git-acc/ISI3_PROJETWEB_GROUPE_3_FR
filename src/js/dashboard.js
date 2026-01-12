@@ -1,4 +1,7 @@
 import $ from 'jquery';
+import '../scss/dashboard.scss'
+
+import { displayMenu } from './menu';
 
 //Instance globale du diagramme
     let materialsChart = null;
@@ -135,8 +138,9 @@ import $ from 'jquery';
     }
 
     $(document).ready(function (){
+        displayMenu();
         updateProgress(1000, 2000);
-    
+        
     });
 
     document.addEventListener('DOMContentLoaded', () => {
