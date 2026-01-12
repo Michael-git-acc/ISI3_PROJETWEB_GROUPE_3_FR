@@ -119,13 +119,13 @@ import { displayMenu } from './menu';
     }
 
     function updateProgress(currentValue, maxValue){
-        const progressBar = getElementById('paymentProgress');
+        const progressBar = document.getElementById('paymentProgress');
         if(!progressBar) return;
 
         const pourcentage = Math.min((currentValue / maxValue) * 100, 100);
 
         progressBar.style.width = pourcentage + '%';
-        progressBar.setAttribute('aria-valuenow', percentage.toFixed(0));
+        progressBar.setAttribute('aria-valuenow', pourcentage.toFixed(0));
 
         progressBar.classList.remove('bg-success', 'bg-warning', 'bg-danger');
         if(pourcentage < 50){
