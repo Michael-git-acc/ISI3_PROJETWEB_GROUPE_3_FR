@@ -4,6 +4,12 @@ import { User } from "./models/User.js";
 import { displayMenu } from "./menu.js";
 import "../scss/profile.scss"
 
+var loggedInUser=JSON.parse(localStorage.getItem("loggedInUser"));
+
+if(!loggedInUser){
+    window.location.href = "../authentication/login.html";
+}
+
 $(document).ready(function() {
     const raw = localStorage.getItem("loggedInUser");
     let loggedInUser = null;

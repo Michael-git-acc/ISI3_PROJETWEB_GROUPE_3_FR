@@ -9,7 +9,8 @@ class MenuItem{
 }
 
 let pages=["../dashboard/dashboard.html","../transaction/transaction.html","../spare_objectives/spare_objectives.html","../loans_debts/loans_debts.html","../profile/profile_page.html"];
-var selectedMenu=0;
+var selectedMenu=pages.indexOf("../" + window.location.pathname.split("/")[2] + "/" + window.location.pathname.split("/")[3]);
+console.log("selectedMenu "+ selectedMenu);
 export function displayMenu(){
 
     let menuItems= [

@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script>
+        let d= indexedDB.deleteDatabase("app_db");
+        d.onsuccess = function(){
+            console.log("database deleted");
+        }
+
+        d.onerror = function(){
+            console.log("error");
+        }
+    </script>
 </head>
 <body>
     <a href="/views/spare_objectives/spare_objectives.html">Objectives</a>

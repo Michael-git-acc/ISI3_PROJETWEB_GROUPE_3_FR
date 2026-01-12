@@ -3,6 +3,13 @@ import '../scss/dashboard.scss'
 
 import { displayMenu } from './menu';
 
+
+var loggedInUser=JSON.parse(localStorage.getItem("loggedInUser"));
+
+if(!loggedInUser){
+    window.location.href = "../authentication/login.html";
+}
+
 //Instance globale du diagramme
     let materialsChart = null;
 
