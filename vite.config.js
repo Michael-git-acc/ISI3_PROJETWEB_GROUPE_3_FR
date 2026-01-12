@@ -15,6 +15,7 @@ export default {
         loans_debts: resolve(__dirname, 'src/views/loans_debts/loans_debts.html'),
         notification: resolve(__dirname, 'src/views/notification/notification.html'),
         spare_objectives: resolve(__dirname, 'src/views/spare_objectives/spare_objectives.html'),
+        profile: resolve(__dirname, 'src/views/profile/profile_page.html'),
       }
     },
     outDir: '../dist'

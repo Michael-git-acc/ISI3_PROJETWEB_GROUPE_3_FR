@@ -5,7 +5,6 @@
     { "source": "/notification", "destination": "/views/notification/notification.html"},
     { "source": "/spare_objectives", "destination": "/views/spare_objectives/spare_objectives.html"},
     { "source": "/dashboard", "destination": "/views/dashboard/dashboard.html"},
-    { "source": "/dashboard", "destination": "/views/dashboard/dashboard.html"},
     { "source": "/profile", "destination": "/views/profile/profile_page.html"},
     { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
   ]
