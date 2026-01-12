@@ -1,4 +1,5 @@
-import $ from 'jquery';
+// import $ from 'jquery';
+// import Chart from 'chart.js/auto';
 
 //Instance globale du diagramme
     let materialsChart = null;
@@ -116,13 +117,13 @@ import $ from 'jquery';
     }
 
     function updateProgress(currentValue, maxValue){
-        const progressBar = getElementById('paymentProgress');
+        const progressBar = document.getElementById('paymentProgress');
         if(!progressBar) return;
 
         const pourcentage = Math.min((currentValue / maxValue) * 100, 100);
 
         progressBar.style.width = pourcentage + '%';
-        progressBar.setAttribute('aria-valuenow', percentage.toFixed(0));
+        progressBar.setAttribute('aria-valuenow', pourcentage.toFixed(0));
 
         progressBar.classList.remove('bg-success', 'bg-warning', 'bg-danger');
         if(pourcentage < 50){
@@ -135,7 +136,7 @@ import $ from 'jquery';
     }
 
     $(document).ready(function (){
-        updateProgress(1000, 2000);
+        updateProgress(500, 2000);
     
     });
 
