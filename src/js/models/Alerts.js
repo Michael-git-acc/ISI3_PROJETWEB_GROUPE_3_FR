@@ -1,5 +1,5 @@
 export class Alert{
-    constructor(id,, type, message, date, destinataire, vu){
+    constructor(id, type, message, date, destinataire, vu){
         this.id= id;
         this.type= type;
         this.message= message;
