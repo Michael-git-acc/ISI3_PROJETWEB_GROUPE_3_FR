@@ -1,13 +1,15 @@
+// database_provider.js
 export class DatabaseProvider {
-    static openRequest = indexedDB.open("app_db", 9); // Version incrémentée
+    static openRequest = indexedDB.open("app_db", 10);
     static db;
     static instance = new DatabaseProvider();
     
     constructor() {
         DatabaseProvider.openRequest.onsuccess = function() {
-            console.log("opening database succeeded");
+            console.log("Opening database succeeded");
             DatabaseProvider.instance.db = DatabaseProvider.openRequest.result;
-            console.log(DatabaseProvider.instance.db.objectStoreNames);
+            console.log("Available stores:", Array.from(DatabaseProvider.instance.db.objectStoreNames));
+            
             DatabaseProvider.instance.db.onversionchange = function() {
                 DatabaseProvider.instance.db.close();
                 alert("We're going to shutdown the Database due to an old database version");
@@ -16,7 +18,8 @@ export class DatabaseProvider {
 
         DatabaseProvider.openRequest.onupgradeneeded = function(event) {
             DatabaseProvider.instance.db = DatabaseProvider.openRequest.result;
-            console.log(event.oldVersion);
+            console.log("Upgrading database from version:", event.oldVersion);
+            
             switch(event.oldVersion) {
                 case 0:
                     let userStore = DatabaseProvider.instance.db.createObjectStore("user", {keyPath: "id", autoIncrement: true});
@@ -51,21 +54,41 @@ export class DatabaseProvider {
                     loansStore.createIndex("dueDate", "dueDate", {unique: false});
                     break;
                 case 8:
-                    // Ajout du store d'historique
+                    // Créer le store d'historique
                     let historyStore = DatabaseProvider.instance.db.createObjectStore("loan_history", {keyPath: "id", autoIncrement: true});
                     historyStore.createIndex("loanId", "loanId", {unique: false});
                     historyStore.createIndex("user", "auteur", {unique: false});
                     historyStore.createIndex("date", "date", {unique: false});
                     historyStore.createIndex("actionType", "actionType", {unique: false});
+                    console.log("Loan history store created successfully");
+                    break;
+                    case 9:
+                    // Créer le store de notifications s'il n'existe pas
+                    if (!DatabaseProvider.instance.db.objectStoreNames.contains("notifications")) {
+                        console.log("Creating notifications store...");
+                        let notificationsStore = DatabaseProvider.instance.db.createObjectStore("notifications", { 
+                            keyPath: "id", 
+                            autoIncrement: true 
+                        });
+                        notificationsStore.createIndex("user", "auteur", { unique: false });
+                        notificationsStore.createIndex("type", "type", { unique: false });
+                        notificationsStore.createIndex("status", "status", { unique: false });
+                        notificationsStore.createIndex("createdAt", "createdAt", { unique: false });
+                        console.log("Notifications store created successfully");
+                    }
                     break;
                 default:
-                    alert('the current version isn\'t handled. Version number ' + event.oldVersion);
+                    console.warn('Current version update not handled. Version number: ' + event.oldVersion);
                     break;
             }
         }
 
         DatabaseProvider.openRequest.onerror = function() {
-            console.log("opening database failed");
+            console.error("Opening database failed");
         }
+    }
+
+    static getInstance() {
+        return DatabaseProvider.instance;
     }
 }

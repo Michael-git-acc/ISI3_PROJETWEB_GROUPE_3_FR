@@ -4,12 +4,12 @@ import { LoanRepository } from '../repos/loan_repository.js';
 
 export class LoanController {
     constructor() {
-        this.currentUser = 'user@example.com'; // À remplacer par l'utilisateur connecté
+        this.currentUser = 'user@example.com';
         this.loans = [];
         this.history = [];
         this.filter = 'all';
         this.searchTerm = '';
-        this.historyFilter = 'all'; // 'all', 'payments', 'modifications'
+        this.historyFilter = 'all';
         
         this.init();
     }
@@ -17,6 +17,7 @@ export class LoanController {
     async init() {
         await this.loadLoans();
         await this.loadHistory();
+        await this.updateNotificationBadge(); // AJOUTÉ ICI
         this.setupEventListeners();
         this.displayLoans();
     }
@@ -47,7 +48,6 @@ export class LoanController {
 
         let filteredLoans = this.loans;
 
-        // Appliquer le filtre
         if (this.filter !== 'all') {
             if (this.filter === 'payable') {
                 filteredLoans = filteredLoans.filter(loan => loan.isPayable());
@@ -71,7 +71,6 @@ export class LoanController {
             }
         }
 
-        // Appliquer la recherche
         if (this.searchTerm) {
             const term = this.searchTerm.toLowerCase();
             filteredLoans = filteredLoans.filter(loan => 
@@ -112,7 +111,7 @@ export class LoanController {
                                 </div>
                             </div>
                             <div class="text-end">
-                                <h6 class="fw-bold text-${loan.color} mb-1">${sign}$${loan.totalAmount.toFixed(2)}</h6>
+                                <h6 class="fw-bold text-${loan.color} mb-1">${sign}XAF${loan.totalAmount.toFixed(2)}</h6>
                                 <span class="badge bg-${loan.color}-subtle text-${loan.color} rounded-pill">
                                     ${statusText}
                                 </span>
@@ -120,8 +119,8 @@ export class LoanController {
                         </div>
                         
                         <div class="d-flex justify-content-between align-items-center mt-3">
-                            <small class="text-muted">Paid: <strong>$${loan.amountPaid.toFixed(2)}</strong></small>
-                            <small class="text-muted">Remaining: <strong>$${remaining.toFixed(2)}</strong></small>
+                            <small class="text-muted">Paid: <strong>XAF${loan.amountPaid.toFixed(2)}</strong></small>
+                            <small class="text-muted">Remaining: <strong>XAF${remaining.toFixed(2)}</strong></small>
                             <small class="fw-bold text-${loan.color}">${percent}%</small>
                         </div>
                         
@@ -176,35 +175,30 @@ export class LoanController {
     formatDate(dateString) {
         if (!dateString) return 'N/A';
         const date = new Date(dateString);
-        return date.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
+        return date.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
     setupEventListeners() {
-        // Bouton d'ajout
         const addBtn = document.getElementById('addLoanBtn');
         if (addBtn) {
             addBtn.addEventListener('click', () => this.openModal());
         }
         
-        // Bouton de sauvegarde
         const saveBtn = document.getElementById('saveLoanBtn');
         if (saveBtn) {
             saveBtn.addEventListener('click', () => this.saveLoan());
         }
         
-        // Bouton View Report
         const viewReportBtn = document.getElementById('viewReportBtn');
         if (viewReportBtn) {
             viewReportBtn.addEventListener('click', () => this.openReportModal());
         }
         
-        // Bouton View History
         const viewHistoryBtn = document.getElementById('viewHistoryBtn');
         if (viewHistoryBtn) {
             viewHistoryBtn.addEventListener('click', () => this.openHistoryModal());
         }
         
-        // Filtres d'historique
         document.querySelectorAll('.history-filter-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 this.historyFilter = e.target.dataset.filter;
@@ -214,13 +208,11 @@ export class LoanController {
             });
         });
         
-        // Bouton de sauvegarde paiement
         const savePaymentBtn = document.getElementById('savePaymentBtn');
         if (savePaymentBtn) {
             savePaymentBtn.addEventListener('click', () => this.savePayment());
         }
         
-        // Filtres
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 this.filter = e.target.dataset.filter;
@@ -230,7 +222,6 @@ export class LoanController {
             });
         });
         
-        // Recherche
         const searchInput = document.getElementById('searchInput');
         if (searchInput) {
             searchInput.addEventListener('input', (e) => {
@@ -238,10 +229,17 @@ export class LoanController {
                 this.displayLoans();
             });
         }
+        
+        // AJOUTÉ: Événement pour le bouton de notifications
+        const notificationsBtn = document.getElementById('notificationsBtn');
+        if (notificationsBtn) {
+            notificationsBtn.addEventListener('click', () => {
+                window.location.href = 'notification.html';
+            });
+        }
     }
 
     setupCardButtons() {
-        // Boutons d'édition
         document.querySelectorAll('.edit-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -250,7 +248,6 @@ export class LoanController {
             });
         });
         
-        // Boutons de suppression
         document.querySelectorAll('.delete-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -259,7 +256,6 @@ export class LoanController {
             });
         });
         
-        // Boutons de paiement
         document.querySelectorAll('.payment-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -308,12 +304,16 @@ export class LoanController {
         const loanIdValue = document.getElementById('loanId').value;
         const isUpdate = loanIdValue !== null && loanIdValue !== undefined && loanIdValue !== '';
         
-        // Récupérer l'ancien montant payé si c'est une mise à jour
         let oldAmountPaid = 0;
+        let oldTotalAmount = 0;
+        let loanTitle = '';
+        
         if (isUpdate) {
             const existingLoan = this.loans.find(l => l.id === parseInt(loanIdValue, 10));
             if (existingLoan) {
                 oldAmountPaid = existingLoan.amountPaid;
+                oldTotalAmount = existingLoan.totalAmount;
+                loanTitle = existingLoan.title;
             }
         }
 
@@ -355,20 +355,28 @@ export class LoanController {
         try {
             const savedId = await LoanRepository.save(loan);
             
-            // Enregistrer dans l'historique
+            // Save to history
             const historyEntry = {
                 loanId: savedId,
                 loanTitle: loan.title,
                 actionType: isUpdate ? 'modification' : 'creation',
                 description: isUpdate ? `Modified loan "${loan.title}"` : `Created new loan "${loan.title}"`,
-                oldValue: isUpdate ? { amountPaid: oldAmountPaid } : null,
-                newValue: { amountPaid: loan.amountPaid, totalAmount: loan.totalAmount },
+                oldValue: isUpdate ? { 
+                    amountPaid: oldAmountPaid, 
+                    totalAmount: oldTotalAmount,
+                    title: loanTitle
+                } : null,
+                newValue: { 
+                    amountPaid: loan.amountPaid, 
+                    totalAmount: loan.totalAmount,
+                    title: loan.title
+                },
                 auteur: this.currentUser
             };
             
             await LoanRepository.saveHistory(historyEntry);
             
-            // Si le montant payé a changé, enregistrer aussi comme paiement
+            // If amount paid changed, also record as payment
             if (isUpdate && loanData.amountPaid !== oldAmountPaid) {
                 const paymentDiff = loanData.amountPaid - oldAmountPaid;
                 if (paymentDiff > 0) {
@@ -376,8 +384,10 @@ export class LoanController {
                         loanId: savedId,
                         loanTitle: loan.title,
                         actionType: 'payment',
-                        description: `Payment of $${paymentDiff.toFixed(2)} on "${loan.title}"`,
+                        description: `Payment of XAF${paymentDiff.toFixed(2)} on "${loan.title}"`,
                         amount: paymentDiff,
+                        oldValue: { amountPaid: oldAmountPaid },
+                        newValue: { amountPaid: loan.amountPaid },
                         auteur: this.currentUser
                     };
                     await LoanRepository.saveHistory(paymentHistory);
@@ -399,64 +409,53 @@ export class LoanController {
         }
     }
 
-    // CORRIGÉ: Conversion de l'ID en nombre
     async editLoan(id) {
-        console.log("Editing loan with ID:", id, "Type:", typeof id);
-        
         try {
             const loanData = await LoanRepository.getById(id);
-            console.log("Loan data retrieved:", loanData);
             
             if (loanData) {
                 const loan = Loan.fromObject(loanData);
-                console.log("Loan object created:", loan);
                 this.openModal(loan);
             } else {
                 this.showMessage('Loan not found. ID: ' + id, 'error');
             }
         } catch (error) {
-            console.error("Error in editLoan:", error);
             this.showMessage('Error loading loan: ' + error.message, 'error');
         }
     }
 
-    // CORRIGÉ: Conversion de l'ID en nombre
     async deleteLoan(id) {
         if (!confirm('Are you sure you want to delete this loan?')) return;
         
         const numericId = parseInt(id, 10);
-        console.log("Deleting loan with ID:", numericId);
 
         try {
-            // Récupérer le prêt avant suppression pour l'historique
             const loanData = await LoanRepository.getById(numericId);
             
-            await LoanRepository.delete(numericId);
-            
-            // Enregistrer dans l'historique
             if (loanData) {
+                // Save to history BEFORE deletion
                 const historyEntry = {
                     loanId: numericId,
                     loanTitle: loanData.title,
                     actionType: 'deletion',
-                    description: `Deleted loan "${loanData.title}" ($${loanData.totalAmount.toFixed(2)})`,
+                    description: `Deleted loan "${loanData.title}" (XAF${loanData.totalAmount.toFixed(2)})`,
                     oldValue: loanData,
                     auteur: this.currentUser
                 };
                 await LoanRepository.saveHistory(historyEntry);
             }
             
+            await LoanRepository.delete(numericId);
+            
             this.showMessage('Loan deleted!', 'success');
             await this.loadLoans();
             await this.loadHistory();
             this.displayLoans();
         } catch (error) {
-            console.error("Error in deleteLoan:", error);
             this.showMessage('Error deleting loan: ' + error.message, 'error');
         }
     }
 
-    // NOUVEAU: Modal de paiement
     openPaymentModal(id) {
         const numericId = parseInt(id, 10);
         const loan = this.loans.find(l => l.id === numericId);
@@ -471,7 +470,7 @@ export class LoanController {
         
         document.getElementById('paymentLoanId').value = numericId;
         document.getElementById('paymentLoanTitle').textContent = loan.title;
-        document.getElementById('paymentRemaining').textContent = `$${loan.getRemainingAmount().toFixed(2)}`;
+        document.getElementById('paymentRemaining').textContent = `XAF${loan.getRemainingAmount().toFixed(2)}`;
         document.getElementById('paymentAmount').value = '';
         document.getElementById('paymentAmount').max = loan.getRemainingAmount();
         
@@ -496,7 +495,7 @@ export class LoanController {
         
         const remaining = loan.getRemainingAmount();
         if (paymentAmount > remaining) {
-            this.showMessage(`Payment amount cannot exceed remaining amount ($${remaining.toFixed(2)})`, 'error');
+            this.showMessage(`Payment amount cannot exceed remaining amount (XAF${remaining.toFixed(2)})`, 'error');
             return;
         }
         
@@ -507,12 +506,12 @@ export class LoanController {
             
             await LoanRepository.save(loan);
             
-            // Enregistrer le paiement dans l'historique
+            // Save payment to history
             const historyEntry = {
                 loanId: loanId,
                 loanTitle: loan.title,
                 actionType: 'payment',
-                description: `Payment of $${paymentAmount.toFixed(2)} on "${loan.title}"`,
+                description: `Payment of XAF${paymentAmount.toFixed(2)} on "${loan.title}"`,
                 amount: paymentAmount,
                 oldValue: { amountPaid: oldAmountPaid },
                 newValue: { amountPaid: loan.amountPaid },
@@ -526,7 +525,7 @@ export class LoanController {
                 if (modal) modal.hide();
             }
             
-            this.showMessage(`Payment of $${paymentAmount.toFixed(2)} recorded!`, 'success');
+            this.showMessage(`Payment of XAF${paymentAmount.toFixed(2)} recorded!`, 'success');
             await this.loadLoans();
             await this.loadHistory();
             this.displayLoans();
@@ -535,33 +534,70 @@ export class LoanController {
         }
     }
 
-    // NOUVEAU: Modal de rapport
     openReportModal() {
         const modalElement = document.getElementById('reportModal');
         if (!modalElement) return;
         
         const stats = this.calculateDetailedStats();
         
-        // Mise à jour du contenu du rapport
-        document.getElementById('reportTotalPayables').textContent = `$${stats.totalPayable.toFixed(2)}`;
-        document.getElementById('reportTotalReceivables').textContent = `$${stats.totalReceivable.toFixed(2)}`;
-        document.getElementById('reportPayablesPaid').textContent = `$${stats.totalPayablePaid.toFixed(2)}`;
-        document.getElementById('reportReceivablesPaid').textContent = `$${stats.totalReceivablePaid.toFixed(2)}`;
-        document.getElementById('reportPayablesPercentage').textContent = `${stats.payablePercentage.toFixed(1)}%`;
-        document.getElementById('reportReceivablesPercentage').textContent = `${stats.receivablePercentage.toFixed(1)}%`;
-        document.getElementById('reportDueSoon').textContent = `$${stats.totalDueSoon.toFixed(2)}`;
-        document.getElementById('reportDueSoonCount').textContent = `${stats.dueSoonCount} loan(s)`;
-        document.getElementById('reportOverdue').textContent = `$${stats.totalOverdue.toFixed(2)}`;
-        document.getElementById('reportOverdueCount').textContent = `${stats.overdueCount} loan(s)`;
-        document.getElementById('reportNetBalance').textContent = `$${stats.netBalance.toFixed(2)}`;
-        document.getElementById('reportNetBalance').className = stats.netBalance >= 0 ? 'text-success fw-bold' : 'text-danger fw-bold';
+        // Calculations for new design
+        const payables = this.loans.filter(loan => loan.isPayable());
+        const receivables = this.loans.filter(loan => loan.isReceivable());
         
-        // Barres de progression
-        document.getElementById('payablesProgressBar').style.width = `${stats.payablePercentage}%`;
-        document.getElementById('receivablesProgressBar').style.width = `${stats.receivablePercentage}%`;
+        const totalPayable = payables.reduce((sum, loan) => sum + loan.totalAmount, 0);
+        const totalPayablePaid = payables.reduce((sum, loan) => sum + loan.amountPaid, 0);
+        const payableRemaining = totalPayable - totalPayablePaid;
+        
+        const totalReceivable = receivables.reduce((sum, loan) => sum + loan.totalAmount, 0);
+        const totalReceivablePaid = receivables.reduce((sum, loan) => sum + loan.amountPaid, 0);
+        const receivableRemaining = totalReceivable - totalReceivablePaid;
+        
+        const netBalance = totalReceivable - totalPayable;
+        const healthPercentage = totalPayable > 0 ? (totalPayablePaid / totalPayable) * 100 : 100;
+        
+        // Update new sections
+        document.getElementById('reportDebtsPaid').textContent = totalPayablePaid.toFixed(2);
+        document.getElementById('reportDebtsRemaining').textContent = payableRemaining.toFixed(2);
+        document.getElementById('reportCreditsReceived').textContent = totalReceivablePaid.toFixed(2);
+        document.getElementById('reportCreditsRemaining').textContent = receivableRemaining.toFixed(2);
+        document.getElementById('reportNetBalanceAmount').textContent = `${netBalance >= 0 ? '+' : '-'}XAF${Math.abs(netBalance).toFixed(2)}`;
+        document.getElementById('reportNetBalanceText').textContent = netBalance >= 0 ? 
+            'Your credits exceed your debts' : 'Your debts exceed your credits';
+        document.getElementById('reportNetBalanceAmount').className = netBalance >= 0 ? 
+            'fw-bold text-success' : 'fw-bold text-danger';
+        
+        // Due Date
+        document.getElementById('reportDueAmount').textContent = `+XAF${stats.totalDueSoon.toFixed(2)}`;
+        const duePercentage = stats.totalDueSoon > 0 ? 50 : 0;
+        document.getElementById('reportDuePercentage').textContent = `${duePercentage}%`;
+        document.getElementById('reportDueProgress').style.width = `${duePercentage}%`;
+        
+        // Repayment Health
+        const healthPercent = Math.round(healthPercentage);
+        document.getElementById('reportHealthPercentage').textContent = `${healthPercent}%`;
+        document.getElementById('reportHealthText').textContent = `${healthPercent}%`;
+        document.getElementById('reportHealthProgress').style.width = `${healthPercent}%`;
+        
+        // New statistics: Overdue loans
+        const overdueLoans = this.loans.filter(loan => loan.status === 'overdue');
+        const totalOverdue = overdueLoans.reduce((sum, loan) => sum + loan.getRemainingAmount(), 0);
+        document.getElementById('reportOverdueCount').textContent = overdueLoans.length;
+        document.getElementById('reportOverdueAmount').textContent = `XAF${totalOverdue.toFixed(2)}`;
+        
+        // New statistics: Active loans
+        const activeLoans = this.loans.filter(loan => loan.status !== 'paid');
+        const totalActive = activeLoans.reduce((sum, loan) => sum + loan.getRemainingAmount(), 0);
+        document.getElementById('reportActiveCount').textContent = activeLoans.length;
+        document.getElementById('reportActiveAmount').textContent = `XAF${totalActive.toFixed(2)}`;
         
         const modal = new bootstrap.Modal(modalElement);
         modal.show();
+    }
+
+    getMonthName(monthIndex) {
+        const months = ['January', 'February', 'March', 'April', 'May', 'June', 
+                       'July', 'August', 'September', 'October', 'November', 'December'];
+        return months[monthIndex];
     }
 
     calculateDetailedStats() {
@@ -575,14 +611,12 @@ export class LoanController {
         const totalReceivable = receivables.reduce((sum, loan) => sum + loan.totalAmount, 0);
         const totalReceivablePaid = receivables.reduce((sum, loan) => sum + loan.amountPaid, 0);
         
-        // Échéance proche (7 jours)
         const dueSoonLoans = this.loans.filter(loan => {
             const dueDate = new Date(loan.dueDate);
             return dueDate >= today && dueDate <= nextWeek && loan.getRemainingAmount() > 0;
         });
         const totalDueSoon = dueSoonLoans.reduce((sum, loan) => sum + loan.getRemainingAmount(), 0);
         
-        // En retard
         const overdueLoans = this.loans.filter(loan => {
             const dueDate = new Date(loan.dueDate);
             return dueDate < today && loan.getRemainingAmount() > 0;
@@ -604,7 +638,6 @@ export class LoanController {
         };
     }
 
-    // NOUVEAU: Modal d'historique
     openHistoryModal() {
         const modalElement = document.getElementById('historyModal');
         if (!modalElement) return;
@@ -649,8 +682,11 @@ export class LoanController {
         };
         
         const icon = icons[entry.actionType] || 'bi-circle';
-        const date = new Date(entry.date);
-        const formattedDate = date.toLocaleDateString('fr-FR', { 
+        let date = new Date();
+        if (entry.date) {
+            date = new Date(entry.date);
+        }
+        const formattedDate = date.toLocaleDateString('en-US', { 
             day: '2-digit', 
             month: 'short', 
             year: 'numeric',
@@ -668,7 +704,7 @@ export class LoanController {
                     <small class="text-muted">
                         <i class="bi bi-clock me-1"></i>${formattedDate}
                     </small>
-                    ${entry.amount ? `<span class="badge bg-success ms-2">+$${entry.amount.toFixed(2)}</span>` : ''}
+                    ${entry.amount ? `<span class="badge bg-success ms-2">+XAF${entry.amount.toFixed(2)}</span>` : ''}
                 </div>
             </div>
         `;
@@ -684,15 +720,14 @@ export class LoanController {
         
         const healthPercentage = totalPayable > 0 ? (totalPaid / totalPayable) * 100 : 100;
 
-        // Mettre à jour l'interface
         const totalPayablesEl = document.getElementById('totalPayables');
         if (totalPayablesEl) {
-            totalPayablesEl.textContent = `$${totalPayable.toFixed(2)}`;
+            totalPayablesEl.textContent = `XAF${totalPayable.toFixed(2)}`;
         }
         
         const totalReceivablesEl = document.getElementById('totalReceivables');
         if (totalReceivablesEl) {
-            totalReceivablesEl.textContent = `$${totalReceivable.toFixed(2)}`;
+            totalReceivablesEl.textContent = `XAF${totalReceivable.toFixed(2)}`;
         }
         
         const healthPercentageEl = document.getElementById('healthPercentage');
@@ -703,6 +738,29 @@ export class LoanController {
         const healthText = document.getElementById('healthText');
         if (healthText) {
             healthText.innerHTML = `You have paid <strong>${Math.round(healthPercentage)}%</strong> of your loans`;
+        }
+    }
+
+    // AJOUTÉ: Méthode pour mettre à jour le badge de notifications
+    async updateNotificationBadge() {
+        try {
+            // Importer dynamiquement le repository de notifications
+            const { NotificationRepository } = await import('../repos/notification_repository.js');
+            const unreadCount = await NotificationRepository.getUnreadCount(this.currentUser);
+            
+            // Mettre à jour le badge dans le header
+            const badgeElement = document.getElementById('notificationBadge');
+            if (badgeElement) {
+                if (unreadCount > 0) {
+                    badgeElement.textContent = unreadCount;
+                    badgeElement.classList.remove('d-none');
+                } else {
+                    badgeElement.classList.add('d-none');
+                }
+            }
+        } catch (error) {
+            console.error('Error updating notification badge:', error);
+            // Si le module n'existe pas encore, c'est normal (au premier lancement)
         }
     }
 
