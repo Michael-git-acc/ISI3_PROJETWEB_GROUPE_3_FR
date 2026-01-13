@@ -26,9 +26,13 @@
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.1",
-    "jquery": "^3.7.1"
+    "chartjs-plugin-trendline": "^3.2.0",
+    "jquery": "^3.7.1",
+    "regression": "^2.0.1"
   },
   "devDependencies": {
+    "@types/chart.js": "^2.9.41",
+    "chart.js": "^4.5.1",
     "sass": "^1.97.2",
     "vite": "^7.3.1"
   }
