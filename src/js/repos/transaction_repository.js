@@ -5,6 +5,7 @@ export class TransactionRepo{
 
     }
 
+    
     static addRevenue(revenu, user, callback){
         let transaction= DatabaseProvider.instance.db.transaction(["user","transaction"],"readwrite");
         let transactionStore= transaction.objectStore("transaction");

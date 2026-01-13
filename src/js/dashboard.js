@@ -2,6 +2,7 @@ import $ from 'jquery';
 import '../scss/dashboard.scss'
 
 import { displayMenu } from './menu';
+import { DashBoardController } from './controllers/dashboard_controller';
 
 
 var loggedInUser=JSON.parse(localStorage.getItem("loggedInUser"));
@@ -61,72 +62,6 @@ function rotate(direction) {
 render();
 
 
-//Mettre a jour le diagramme
-function updateChartType(type) {
-    const ctx = document.getElementById('materialsChart').getContext('2d');
-    //Detruire l'instance existante si elle existe
-    if (materialsChart) {
-        materialsChart.destroy();
-    }
-
-    //Donnees par defaut si aucune donnee de consommation n'est fournie
-    const defaultData = {
-        labels: ['Transport', 'Shopping', 'Food'],
-        values: [300, 500, 200]
-    };
-
-    // Utilise les donnees de la base de donnees si disponibles
-    const chartData = defaultData;
-
-    //Configuration du diagramme
-    const config = {
-        type: type, // Definit le type (bar, line, pie, doughnut)
-        data: {
-            labels: chartData.labels, // Etiquettes de l'axe X
-            datasets: [{
-                label: 'Vos Statistiques', //Etiquette du dataset
-                data:  chartData.values, //Donnees
-                backgroundColor: type === 'pie' || type  === 'doughnut' ? [
-                    'rgba(0, 123, 255, 0.5)', // Transport
-                    'rgba(40, 167, 69, 0.5)', // Shopping
-                    'rgba(255, 99, 132, 0.5)' // Food
-                ] : 'rgba(0, 123, 255, 0.5)', // Couleur unique pour bar/line
-                borderColor: type === 'pie' || type === 'doughnut' ? [
-                    'rgba(0, 123, 255, 1)',
-                    'rgba(40, 167, 69, 1)',
-                    'rgba(255, 99, 132, 1)'
-                ] : 'rgba(0, 123, 255, 1)', // Couleurs des bordures
-                borderWidth: 1, //  largeur de bordure
-                tension: type  === 'line' ? 0.4 : 0 // Courbure lisses  pour diagramme en ligne
-            }]
-        },
-        options: {
-            responsive: true, // Adapte a la taille du conteneur
-            maintainAspectRatio: false, // Permet une hauteur personnalisee
-            scales: type === 'pie'  || type === 'doughnut' ? {} : { // Desactive les axes pour pie/doughnut
-                y: {
-                    beginAtZero:  true, // Commence l'axe Y a 0
-                    title: {
-                        display: true,
-                        text: 'Tarifs' // Etiquette de l'axe Y
-                    }
-                },
-                x: {
-                    title: {
-                        display: true,
-                        text: 'Reason'  // Etiquette de l'axe X
-                    }
-                }
-            },
-            plugins: {
-                legend: {
-                    display: type === 'pie' || type  === 'doughnut' // Affiche la legende pour pie/doughnut
-                }
-            }
-        }
-    };
-    materialsChart = new Chart(ctx, config);
-}
 // window.updateChartType = updateChartType;
 
 function updateProgress(currentValue, maxValue){
@@ -154,6 +89,10 @@ $(document).ready(function (){
     let max = 2000;
     updateProgress(min, max);
     $("#prix").html(`${min} / ${max} FCFA `);
+    let timeoutID= setTimeout(function(){
+        DashBoardController.fetchAllTransactions();
+        clearTimeout(timeoutID);
+    },200);
     
 });
 
@@ -161,6 +100,3 @@ $("#rotate-btn").click(function (){
     rotate(1);
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-    updateChartType('doughnut'); 
-    });

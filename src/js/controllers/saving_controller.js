@@ -62,6 +62,10 @@ export class SavingController{
                 $("#saving_amount_error").html("Veuillez remplir ce champ")
                 valid= false;
             }else{
+                if($("#saving_amount").val()> loggedInUser.balance){
+                    valid= false;
+                    $("#saving_amount_error").html("Vous n'avez pas suffisamment de fonds dans votre compte")
+                }
                 if(objective.montantAtteint + parseInt($("#saving_amount").val()) > objective.montant){
                     valid= false;
                     console.log("montant trop élevé");
