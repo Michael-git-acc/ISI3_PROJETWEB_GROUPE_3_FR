@@ -70,7 +70,7 @@ $("#signup_button").on("click", function(event){
                     
                 }
                 setTimeout(function(){
-                    window.location.href = "../views/dashboard/dashboard.html";
+                    window.location.href = "../dashboard/dashboard.html";
                 });
             }
         );
