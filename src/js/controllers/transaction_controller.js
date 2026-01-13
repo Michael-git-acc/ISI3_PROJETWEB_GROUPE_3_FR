@@ -6,6 +6,7 @@ import regression from 'regression';
 var loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
 
 import { Chart, LineController, LineElement, PointElement, LinearScale, Title, Tooltip, Legend, CategoryScale } from 'chart.js';
+import Tesseract from 'tesseract.js';
 Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Title, Tooltip, Legend);
 export class TransactionController {
     transactionList = [];
@@ -167,6 +168,34 @@ export class TransactionController {
                     
                 }
             });
+        }
+    }
+
+    static extractTotal(content){
+        let regex= /(\d+(?:\s?\d{3})*)(?=CFA|FCFA|FrancCFA)|(?<=TOTAL|TVA|TTC)\s*(\d+(?:\s?\d{3})*)/gi;
+        let match= content.match(regex);
+        return match ? match[0].replace(/\s/g, '') : null;
+    }
+
+    static scanDocument(filepath, callback){
+
+
+        if(filepath){
+            const reader = new FileReader();
+            reader.onload = function(){
+                const img = new Image();
+                img.src = reader.result;
+                img.onload = function(){
+                    Tesseract.recognize(img).then(
+                        ({data:{text}}) => {
+
+                            callback(TransactionController.extractTotal(text));
+                            console.log(text);
+                        }
+                    )
+                }
+            }
+            reader.readAsDataURL(filepath);
         }
     }
 
