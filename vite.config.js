@@ -17,6 +17,7 @@ export default {
         spare_objectives: resolve(__dirname, 'src/views/spare_objectives/spare_objectives.html'),
         profile: resolve(__dirname, 'src/views/profile/profile_page.html'),
         transaction: resolve(__dirname, 'src/views/transaction/transaction.html'),
+        nothing: resolve(__dirname, "src/views/spare_objectives/nothing.html")
       }
     },
     outDir: '../dist'
