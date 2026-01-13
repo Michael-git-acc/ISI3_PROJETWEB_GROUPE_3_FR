@@ -14,182 +14,130 @@
 </head>
 
 <body>
-
-<!-- Mobile Navigation -->
-<nav class="mobile-nav">
-  <div class="mobile-nav-top">
-    <button class="btn btn-sm" style="padding: 0.5rem;" id="backButton" aria-label="Retour">
-      <i class="bi bi-chevron-left" style="font-size: 1.25rem;"></i>
-    </button>
-    <h5 class="mb-0 fw-bold">Transactions</h5>
-    <div class="d-flex gap-2">
-      <button class="btn btn-sm" style="padding: 0.5rem;" id="addTransactionMobile" aria-label="Ajouter transaction">
-        <i class="bi bi-plus-circle" style="font-size: 1.25rem; color: var(--primary-color);"></i>
-      </button>
-      <button class="btn btn-sm" style="padding: 0.5rem;" id="notificationButton" aria-label="Notifications">
-        <i class="bi bi-bell" style="font-size: 1.25rem; color: var(--primary-color);"></i>
-      </button>
-    </div>
-  </div>
-</nav>
-
-<!-- Main Content -->
-<div class="main-content" id="mainContent">
-  
-  <!-- Desktop Header -->
-  <div class="header d-none d-lg-flex justify-content-between align-items-center mb-4">
-    <div>
-      <h4 class="fw-semibold mb-1">Aperçu des Transactions</h4>
-      <small class="text-muted">Bienvenue, voici vos transactions.</small>
-    </div>
-    <div class="d-flex gap-3">
-      <div class="input-group" style="width: 300px;">
-        <span class="input-group-text bg-white border-end-0">
-          <i class="bi bi-search text-muted"></i>
-        </span>
-        <input type="text" class="form-control border-start-0" placeholder="Rechercher transactions…" id="desktopSearch">
-      </div>
-      <button class="btn btn-primary" id="addTransactionDesktop">
-        <i class="bi bi-plus-circle me-2"></i> Ajouter
-      </button>
-      <button class="btn btn-light rounded-circle" id="desktopNotification">
-        <i class="bi bi-bell"></i>
-      </button>
-    </div>
-  </div>
-
-  <div class="p-3 p-lg-4">
-    
-    <!-- MOBILE TOTAL SPENDING CARD -->
-    <div class="d-lg-none mobile-total-card">
-      <div class="d-flex justify-content-between align-items-start mb-3">
-        <div>
-          <small class="text-white-80">Total Dépenses</small>
-          <div class="mobile-total-amount" id="mobileTotalSpending">0 FCFA</div>
-        </div>
-        <div class="text-end">
-          <small class="text-white-80">Ce Mois</small>
-          <div class="text-white mt-1" id="mobileBalance">Solde: 0 FCFA</div>
-        </div>
-      </div>
-      
-      <div class="chart-placeholder" id="mobileChart">
-        <div class="text-center text-white-80 py-3">
-          <i class="bi bi-bar-chart" style="font-size: 2rem; opacity: 0.7;"></i>
-          <p class="mt-2 mb-0">Graphique des dépenses</p>
-        </div>
-      </div>
-      
-      <div class="mobile-month-indicator mt-4" id="mobileMonthChart">
-        <!-- Dynamically generated -->
-      </div>
-    </div>
-    
-    <!-- Top cards (Desktop) -->
-    <div class="row g-4 d-none d-lg-flex">
-      <div class="col-lg-8">
-        <div class="card p-4 h-100">
-          <div class="d-flex justify-content-between mb-3">
-            <div>
-              <small class="text-muted">Total Dépenses</small>
-              <h2 class="fw-bold" id="desktopTotalSpending">0 FCFA</h2>
-            </div>
-            <small class="text-primary fw-semibold">Ce Mois</small>
-          </div>
-          <div class="chart-placeholder" id="desktopChart">
-            <div class="text-center text-muted py-4">
-              <i class="bi bi-bar-chart" style="font-size: 2rem;"></i>
-              <p class="mt-2">Graphique des transactions</p>
-            </div>
+  <div class="row position-fixed bottom-0 vw-110 ms-md-1">
+    <div class="app-body col-md-9">
+      <nav class="mobile-nav">
+        <div class="mobile-nav-top">
+          <button class="btn btn-sm" style="padding: 0.5rem;" id="backButton" aria-label="Retour">
+            <i class="bi bi-chevron-left" style="font-size: 1.25rem;"></i>
+          </button>
+          <h5 class="mb-0 fw-bold">Transactions</h5>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm" style="padding: 0.5rem;" id="addTransactionMobile" aria-label="Ajouter transaction">
+              <i class="bi bi-plus-circle" style="font-size: 1.25rem; color: var(--primary-color);"></i>
+            </button>
+            <button class="btn btn-sm" style="padding: 0.5rem;" id="notificationButton" aria-label="Notifications">
+              <i class="bi bi-bell" style="font-size: 1.25rem; color: var(--primary-color);"></i>
+            </button>
           </div>
         </div>
-      </div>
-      
-      <div class="col-lg-4">
-        <div class="card p-4 mb-4 stat-card">
-          <div class="stat-circle bg-success-subtle text-success mb-3">
-            <i class="bi bi-arrow-down"></i>
-          </div>
-          <i class="bi bi-arrow-down stat-watermark text-success"></i>
-          <small class="text-muted">Total Revenus</small>
-          <h4 class="fw-bold" id="totalIncome">0 FCFA</h4>
-          <small class="text-success" id="incomeChange">+0% vs mois dernier</small>
-        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <div class="main-content" id="mainContent">
         
-        <div class="card p-4 stat-card">
-          <div class="stat-circle bg-danger-subtle text-danger mb-3">
-            <i class="bi bi-arrow-up"></i>
+        <!-- Desktop Header -->
+        <div class="header d-none d-lg-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h4 class="fw-semibold mb-1">Aperçu des Transactions</h4>
+            <small class="text-muted">Bienvenue, voici vos transactions.</small>
           </div>
-          <i class="bi bi-arrow-up stat-watermark text-danger"></i>
-          <small class="text-muted">Total Dépenses</small>
-          <h4 class="fw-bold" id="totalExpenses">0 FCFA</h4>
-          <small class="text-danger" id="expenseChange">+0% vs mois dernier</small>
+          <div class="d-flex gap-3">
+            <div class="input-group" style="width: 300px;">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="bi bi-search text-muted"></i>
+              </span>
+              <input type="text" class="form-control border-start-0" placeholder="Rechercher transactions…" id="desktopSearch">
+            </div>
+            <button class="btn btn-primary" id="addTransactionDesktop">
+              <i class="bi bi-plus-circle me-2"></i> Ajouter
+            </button>
+            <button class="btn btn-light rounded-circle" id="desktopNotification">
+              <i class="bi bi-bell"></i>
+            </button>
+          </div>
         </div>
-      </div>
-    </div>
-    
-    <!-- FILTER BAR (Desktop) -->
-    <div class="mt-4 filter-bar d-none d-lg-flex">
-      <div class="filter-pill flex-grow-1">
-        <i class="bi bi-search text-muted"></i>
-        <input placeholder="Rechercher par nom, catégorie…" id="filterSearch">
-      </div>
-      <div class="filter-pill">
-        <i class="bi bi-tags text-muted"></i>
-        <select id="categoryFilter">
-          <option value="all">Toutes catégories</option>
-          <option value="entertainment">Divertissement</option>
-          <option value="shopping">Shopping</option>
-          <option value="salary">Salaire</option>
-          <option value="food">Nourriture</option>
-          <option value="transport">Transport</option>
-          <option value="bills">Factures</option>
-          <option value="health">Santé</option>
-          <option value="education">Éducation</option>
-          <option value="other">Autre</option>
-        </select>
-      </div>
-      <div class="filter-pill">
-        <i class="bi bi-calendar text-muted"></i>
-        <select id="dateFilter">
-          <option value="all">Tout le temps</option>
-          <option value="last30days">30 derniers jours</option>
-          <option value="last7days">7 derniers jours</option>
-          <option value="thismonth">Ce mois-ci</option>
-          <option value="lastmonth">Mois dernier</option>
-        </select>
-      </div>
-      <div class="filter-pill">
-        <i class="bi bi-funnel text-muted"></i>
-        <select id="typeFilter">
-          <option value="all">Tous types</option>
-          <option value="revenu">Revenus</option>
-          <option value="dépense">Dépenses</option>
-        </select>
-      </div>
-    </div>
-    
-    <!-- MOBILE SEARCH & FILTERS -->
-    <div class="d-lg-none">
-      <!-- Search Bar -->
-      <div class="input-group mb-3">
-        <span class="input-group-text bg-white border-end-0">
-          <i class="bi bi-search text-muted"></i>
-        </span>
-        <input type="text" class="form-control border-start-0" placeholder="Rechercher transactions..." id="mobileSearch">
-        <button class="btn btn-outline-primary" type="button" id="mobileFilterToggle">
-          <i class="bi bi-funnel"></i>
-        </button>
-      </div>
-      
-      <!-- Mobile Filters (Collapsible) -->
-      <div class="card mb-3" id="mobileFilters" style="display: none;">
-        <div class="card-body">
-          <div class="row g-2">
-            <div class="col-6">
-              <label class="form-label small mb-1">Catégorie</label>
-              <select class="form-select form-select-sm" id="mobileCategoryFilter">
-                <option value="all">Toutes</option>
+
+        <div class="p-3 p-lg-4">
+          
+          <!-- MOBILE TOTAL SPENDING CARD -->
+          <div class="d-lg-none mobile-total-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <small class="text-white-80">Total Dépenses</small>
+                <div class="mobile-total-amount" id="mobileTotalSpending">0 FCFA</div>
+              </div>
+              <div class="text-end">
+                <small class="text-white-80">Ce Mois</small>
+                <div class="text-white mt-1" id="mobileBalance">Solde: 0 FCFA</div>
+              </div>
+            </div>
+            
+            <div class="chart-placeholder" id="mobileChart">
+              <div class="text-center text-white-80 py-3">
+                <i class="bi bi-bar-chart" style="font-size: 2rem; opacity: 0.7;"></i>
+                <p class="mt-2 mb-0">Graphique des dépenses</p>
+              </div>
+            </div>
+            
+            <div class="mobile-month-indicator mt-4" id="mobileMonthChart">
+              <!-- Dynamically generated -->
+            </div>
+          </div>
+          
+          <!-- Top cards (Desktop) -->
+          <div class="row g-4 d-none d-lg-flex">
+            <div class="col-lg-8">
+              <div class="card p-4 h-100">
+                <div class="d-flex justify-content-between mb-3">
+                  <div>
+                    <small class="text-muted">Total Dépenses</small>
+                    <h2 class="fw-bold" id="desktopTotalSpending">0 FCFA</h2>
+                  </div>
+                  <small class="text-primary fw-semibold">Ce Mois</small>
+                </div>
+                <div class="chart-placeholder" id="desktopChart">
+                  <div class="text-center text-muted py-4">
+                    <i class="bi bi-bar-chart" style="font-size: 2rem;"></i>
+                    <p class="mt-2">Graphique des transactions</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-4">
+              <div class="card p-4 mb-4 stat-card">
+                <div class="stat-circle bg-success-subtle text-success mb-3">
+                  <i class="bi bi-arrow-down"></i>
+                </div>
+                <i class="bi bi-arrow-down stat-watermark text-success"></i>
+                <small class="text-muted">Total Revenus</small>
+                <h4 class="fw-bold" id="totalIncome">0 FCFA</h4>
+                <small class="text-success" id="incomeChange">+0% vs mois dernier</small>
+              </div>
+              
+              <div class="card p-4 stat-card">
+                <div class="stat-circle bg-danger-subtle text-danger mb-3">
+                  <i class="bi bi-arrow-up"></i>
+                </div>
+                <i class="bi bi-arrow-up stat-watermark text-danger"></i>
+                <small class="text-muted">Total Dépenses</small>
+                <h4 class="fw-bold" id="totalExpenses">0 FCFA</h4>
+                <small class="text-danger" id="expenseChange">+0% vs mois dernier</small>
+              </div>
+            </div>
+          </div>
+          
+          <!-- FILTER BAR (Desktop) -->
+          <div class="mt-4 filter-bar d-none d-lg-flex">
+            <div class="filter-pill flex-grow-1">
+              <i class="bi bi-search text-muted"></i>
+              <input placeholder="Rechercher par nom, catégorie…" id="filterSearch">
+            </div>
+            <div class="filter-pill">
+              <i class="bi bi-tags text-muted"></i>
+              <select id="categoryFilter">
+                <option value="all">Toutes catégories</option>
                 <option value="entertainment">Divertissement</option>
                 <option value="shopping">Shopping</option>
                 <option value="salary">Salaire</option>
@@ -201,227 +149,288 @@
                 <option value="other">Autre</option>
               </select>
             </div>
-            <div class="col-6">
-              <label class="form-label small mb-1">Type</label>
-              <select class="form-select form-select-sm" id="mobileTypeFilter">
-                <option value="all">Tous</option>
+            <div class="filter-pill">
+              <i class="bi bi-calendar text-muted"></i>
+              <select id="dateFilter">
+                <option value="all">Tout le temps</option>
+                <option value="last30days">30 derniers jours</option>
+                <option value="last7days">7 derniers jours</option>
+                <option value="thismonth">Ce mois-ci</option>
+                <option value="lastmonth">Mois dernier</option>
+              </select>
+            </div>
+            <div class="filter-pill">
+              <i class="bi bi-funnel text-muted"></i>
+              <select id="typeFilter">
+                <option value="all">Tous types</option>
                 <option value="revenu">Revenus</option>
                 <option value="dépense">Dépenses</option>
               </select>
             </div>
-            <div class="col-12 mt-2">
-              <label class="form-label small mb-1">Période</label>
-              <select class="form-select form-select-sm" id="mobileDateFilter">
-                <option value="all">Tout</option>
-                <option value="last30days">30 derniers jours</option>
-                <option value="last7days">7 derniers jours</option>
-                <option value="thismonth">Ce mois</option>
-              </select>
+          </div>
+          
+          <!-- MOBILE SEARCH & FILTERS -->
+          <div class="d-lg-none">
+            <!-- Search Bar -->
+            <div class="input-group mb-3">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="bi bi-search text-muted"></i>
+              </span>
+              <input type="text" class="form-control border-start-0" placeholder="Rechercher transactions..." id="mobileSearch">
+              <button class="btn btn-outline-primary" type="button" id="mobileFilterToggle">
+                <i class="bi bi-funnel"></i>
+              </button>
+            </div>
+            
+            <!-- Mobile Filters (Collapsible) -->
+            <div class="card mb-3" id="mobileFilters" style="display: none;">
+              <div class="card-body">
+                <div class="row g-2">
+                  <div class="col-6">
+                    <label class="form-label small mb-1">Catégorie</label>
+                    <select class="form-select form-select-sm" id="mobileCategoryFilter">
+                      <option value="all">Toutes</option>
+                      <option value="entertainment">Divertissement</option>
+                      <option value="shopping">Shopping</option>
+                      <option value="salary">Salaire</option>
+                      <option value="food">Nourriture</option>
+                      <option value="transport">Transport</option>
+                      <option value="bills">Factures</option>
+                      <option value="health">Santé</option>
+                      <option value="education">Éducation</option>
+                      <option value="other">Autre</option>
+                    </select>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label small mb-1">Type</label>
+                    <select class="form-select form-select-sm" id="mobileTypeFilter">
+                      <option value="all">Tous</option>
+                      <option value="revenu">Revenus</option>
+                      <option value="dépense">Dépenses</option>
+                    </select>
+                  </div>
+                  <div class="col-12 mt-2">
+                    <label class="form-label small mb-1">Période</label>
+                    <select class="form-select form-select-sm" id="mobileDateFilter">
+                      <option value="all">Tout</option>
+                      <option value="last30days">30 derniers jours</option>
+                      <option value="last7days">7 derniers jours</option>
+                      <option value="thismonth">Ce mois</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Mobile Tabs -->
+            <div class="mobile-tabs mb-3">
+              <div class="mobile-tab active" data-type="all">Tous</div>
+              <div class="mobile-tab" data-type="revenu">Revenus</div>
+              <div class="mobile-tab" data-type="dépense">Dépenses</div>
             </div>
           </div>
-        </div>
-      </div>
-      
-      <!-- Mobile Tabs -->
-      <div class="mobile-tabs mb-3">
-        <div class="mobile-tab active" data-type="all">Tous</div>
-        <div class="mobile-tab" data-type="revenu">Revenus</div>
-        <div class="mobile-tab" data-type="dépense">Dépenses</div>
-      </div>
-    </div>
-    
-    <!-- Recent Activity (Desktop Table) -->
-    <div class="card mt-4 p-4 desktop-table d-none d-lg-block">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h6 class="fw-semibold mb-0">Activité Récente</h6>
-        <div class="d-flex gap-2">
-          <button class="btn btn-sm btn-outline-primary" id="showAllTransactions">
-            <i class="bi bi-list me-1"></i> Voir tout
-          </button>
-          <button class="btn btn-sm btn-outline-danger" id="deleteSelected" style="display: none;">
-            <i class="bi bi-trash me-1"></i> Supprimer
-          </button>
-        </div>
-      </div>
-      
-      <div class="table-responsive">
-        <table class="table align-middle">
-          <thead>
-            <tr>
-              <th width="40">
-                <div class="checkbox-wrap">
-                  <input type="checkbox" id="selectAll">
-                  <div class="custom-check"></div>
-                </div>
-              </th>
-              <th>Transaction</th>
-              <th>Catégorie</th>
-              <th>Date</th>
-              <th>Statut</th>
-              <th>Montant</th>
-              <th class="text-end">Actions</th>
-            </tr>
-          </thead>
           
-          <tbody id="desktopTransactionTable">
-            <tr>
-              <td colspan="7" class="text-center text-muted py-5">
+          <!-- Recent Activity (Desktop Table) -->
+          <div class="card mt-4 p-4 desktop-table d-none d-lg-block">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h6 class="fw-semibold mb-0">Activité Récente</h6>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-primary" id="showAllTransactions">
+                  <i class="bi bi-list me-1"></i> Voir tout
+                </button>
+                <button class="btn btn-sm btn-outline-danger" id="deleteSelected" style="display: none;">
+                  <i class="bi bi-trash me-1"></i> Supprimer
+                </button>
+              </div>
+            </div>
+            
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th width="40">
+                      <div class="checkbox-wrap">
+                        <input type="checkbox" id="selectAll">
+                        <div class="custom-check"></div>
+                      </div>
+                    </th>
+                    <th>Transaction</th>
+                    <th>Catégorie</th>
+                    <th>Date</th>
+                    <th>Statut</th>
+                    <th>Montant</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                
+                <tbody id="desktopTransactionTable">
+                  <tr>
+                    <td colspan="7" class="text-center text-muted py-5">
+                      <i class="bi bi-arrow-left-right" style="font-size: 2rem; opacity: 0.5;"></i>
+                      <p class="mt-3">Aucune transaction</p>
+                      <button class="btn btn-primary mt-2" id="addFirstTransaction">
+                        <i class="bi bi-plus-circle me-2"></i> Ajouter votre première transaction
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- MOBILE TRANSACTION LIST -->
+          <div class="mobile-transactions d-lg-none">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h6 class="fw-semibold mb-0 ms-2">Activité Récente</h6>
+              <small class="text-muted me-2" id="transactionCount">0 transactions</small>
+            </div>
+            
+            <div id="mobileTransactionList">
+              <!-- Transactions will be populated here -->
+              <div class="text-center text-muted py-5">
                 <i class="bi bi-arrow-left-right" style="font-size: 2rem; opacity: 0.5;"></i>
                 <p class="mt-3">Aucune transaction</p>
-                <button class="btn btn-primary mt-2" id="addFirstTransaction">
-                  <i class="bi bi-plus-circle me-2"></i> Ajouter votre première transaction
+                <button class="btn btn-primary mt-2" id="addFirstTransactionMobile">
+                  <i class="bi bi-plus-circle me-2"></i> Ajouter transaction
                 </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+              </div>
+            </div>
+            
+            <div class="text-center mt-4">
+              <button class="btn btn-outline-primary" id="loadMoreMobile">
+                <i class="bi bi-arrow-clockwise me-2"></i> Charger plus
+              </button>
+            </div>
+          </div>
+          
+        </div>
       </div>
-    </div>
-    
-    <!-- MOBILE TRANSACTION LIST -->
-    <div class="mobile-transactions d-lg-none">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h6 class="fw-semibold mb-0 ms-2">Activité Récente</h6>
-        <small class="text-muted me-2" id="transactionCount">0 transactions</small>
+
+      <!-- Add Transaction Modal -->
+      <div class="modal fade" id="addTransactionModal" tabindex="-1" aria-labelledby="addTransactionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="addTransactionModalLabel">Ajouter une transaction</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+            <div class="modal-body">
+              <form id="transactionForm">
+                <!-- Type Selection -->
+                <div class="mb-4">
+                  <label class="form-label fw-semibold">Type de transaction</label>
+                  <div class="d-flex gap-2">
+                    <input type="radio" class="btn-check" name="type" id="typeRevenue" value="revenu" checked>
+                    <label class="btn btn-outline-success flex-grow-1" for="typeRevenue">
+                      <i class="bi bi-arrow-down-circle me-2"></i> Revenu
+                    </label>
+                    
+                    <input type="radio" class="btn-check" name="type" id="typeExpense" value="dépense">
+                    <label class="btn btn-outline-danger flex-grow-1" for="typeExpense">
+                      <i class="bi bi-arrow-up-circle me-2"></i> Dépense
+                    </label>
+                  </div>
+                </div>
+                
+                <!-- Amount -->
+                <div class="mb-3">
+                  <label for="montant" class="form-label fw-semibold">Montant (FCFA)</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light">FCFA</span>
+                    <input type="number" class="form-control" id="montant" min="0" step="100" placeholder="0" required>
+                    <span class="input-group-text bg-light">.00</span>
+                  </div>
+                  <div class="form-text">Entrez le montant en FCFA</div>
+                </div>
+                
+                <!-- Motif -->
+                <div class="mb-3">
+                  <label for="motif" class="form-label fw-semibold">Motif / Description</label>
+                  <input type="text" class="form-control" id="motif" placeholder="Ex: Salaire Octobre, Achat nourriture..." required>
+                </div>
+                
+                <!-- Category -->
+                <div class="mb-3">
+                  <label for="categorie" class="form-label fw-semibold">Catégorie</label>
+                  <select class="form-select" id="categorie" required>
+                    <option value="" disabled selected>Sélectionnez une catégorie</option>
+                    <option value="salary">Salaire</option>
+                    <option value="freelance">Freelance</option>
+                    <option value="investment">Investissement</option>
+                    <option value="food">Nourriture</option>
+                    <option value="transport">Transport</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="entertainment">Divertissement</option>
+                    <option value="bills">Factures</option>
+                    <option value="health">Santé</option>
+                    <option value="education">Éducation</option>
+                    <option value="other">Autre</option>
+                  </select>
+                </div>
+                
+                <!-- Date -->
+                <div class="mb-3">
+                  <label for="date" class="form-label fw-semibold">Date</label>
+                  <input type="date" class="form-control" id="date" required>
+                </div>
+                
+                <!-- Additional Info -->
+                <div class="mb-3">
+                  <label for="description" class="form-label">Notes supplémentaires (optionnel)</label>
+                  <textarea class="form-control" id="description" rows="2" placeholder="Ajoutez des détails supplémentaires..."></textarea>
+                </div>
+                
+                <!-- Recurring Option -->
+                <div class="mb-3 form-check">
+                  <input type="checkbox" class="form-check-input" id="isRecurring">
+                  <label class="form-check-label" for="isRecurring">Transaction récurrente</label>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+              <button type="button" class="btn btn-primary" id="saveTransactionBtn">
+                <i class="bi bi-check-circle me-2"></i> Enregistrer
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-      
-      <div id="mobileTransactionList">
-        <!-- Transactions will be populated here -->
-        <div class="text-center text-muted py-5">
-          <i class="bi bi-arrow-left-right" style="font-size: 2rem; opacity: 0.5;"></i>
-          <p class="mt-3">Aucune transaction</p>
-          <button class="btn btn-primary mt-2" id="addFirstTransactionMobile">
-            <i class="bi bi-plus-circle me-2"></i> Ajouter transaction
-          </button>
+
+      <!-- Delete Confirmation Modal -->
+      <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header border-0">
+              <h5 class="modal-title text-danger"><i class="bi bi-exclamation-triangle me-2"></i> Confirmation</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+              <i class="bi bi-trash text-danger" style="font-size: 3rem;"></i>
+              <h5 class="mt-3">Supprimer la transaction</h5>
+              <p class="text-muted">Êtes-vous sûr de vouloir supprimer cette transaction ? Cette action est irréversible.</p>
+              <div id="deleteTransactionInfo" class="bg-light p-3 rounded mb-3"></div>
+            </div>
+            <div class="modal-footer border-0">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+              <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Supprimer</button>
+            </div>
+          </div>
         </div>
       </div>
       
-      <div class="text-center mt-4">
-        <button class="btn btn-outline-primary" id="loadMoreMobile">
-          <i class="bi bi-arrow-clockwise me-2"></i> Charger plus
-        </button>
-      </div>
     </div>
-    
-  </div>
-</div>
-
-<!-- Add Transaction Modal -->
-<div class="modal fade" id="addTransactionModal" tabindex="-1" aria-labelledby="addTransactionModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="addTransactionModalLabel">Ajouter une transaction</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-      </div>
-      <div class="modal-body">
-        <form id="transactionForm">
-          <!-- Type Selection -->
-          <div class="mb-4">
-            <label class="form-label fw-semibold">Type de transaction</label>
-            <div class="d-flex gap-2">
-              <input type="radio" class="btn-check" name="type" id="typeRevenue" value="revenu" checked>
-              <label class="btn btn-outline-success flex-grow-1" for="typeRevenue">
-                <i class="bi bi-arrow-down-circle me-2"></i> Revenu
-              </label>
-              
-              <input type="radio" class="btn-check" name="type" id="typeExpense" value="dépense">
-              <label class="btn btn-outline-danger flex-grow-1" for="typeExpense">
-                <i class="bi bi-arrow-up-circle me-2"></i> Dépense
-              </label>
-            </div>
-          </div>
-          
-          <!-- Amount -->
-          <div class="mb-3">
-            <label for="montant" class="form-label fw-semibold">Montant (FCFA)</label>
-            <div class="input-group">
-              <span class="input-group-text bg-light">FCFA</span>
-              <input type="number" class="form-control" id="montant" min="0" step="100" placeholder="0" required>
-              <span class="input-group-text bg-light">.00</span>
-            </div>
-            <div class="form-text">Entrez le montant en FCFA</div>
-          </div>
-          
-          <!-- Motif -->
-          <div class="mb-3">
-            <label for="motif" class="form-label fw-semibold">Motif / Description</label>
-            <input type="text" class="form-control" id="motif" placeholder="Ex: Salaire Octobre, Achat nourriture..." required>
-          </div>
-          
-          <!-- Category -->
-          <div class="mb-3">
-            <label for="categorie" class="form-label fw-semibold">Catégorie</label>
-            <select class="form-select" id="categorie" required>
-              <option value="" disabled selected>Sélectionnez une catégorie</option>
-              <option value="salary">Salaire</option>
-              <option value="freelance">Freelance</option>
-              <option value="investment">Investissement</option>
-              <option value="food">Nourriture</option>
-              <option value="transport">Transport</option>
-              <option value="shopping">Shopping</option>
-              <option value="entertainment">Divertissement</option>
-              <option value="bills">Factures</option>
-              <option value="health">Santé</option>
-              <option value="education">Éducation</option>
-              <option value="other">Autre</option>
-            </select>
-          </div>
-          
-          <!-- Date -->
-          <div class="mb-3">
-            <label for="date" class="form-label fw-semibold">Date</label>
-            <input type="date" class="form-control" id="date" required>
-          </div>
-          
-          <!-- Additional Info -->
-          <div class="mb-3">
-            <label for="description" class="form-label">Notes supplémentaires (optionnel)</label>
-            <textarea class="form-control" id="description" rows="2" placeholder="Ajoutez des détails supplémentaires..."></textarea>
-          </div>
-          
-          <!-- Recurring Option -->
-          <div class="mb-3 form-check">
-            <input type="checkbox" class="form-check-input" id="isRecurring">
-            <label class="form-check-label" for="isRecurring">Transaction récurrente</label>
-          </div>
-        </form>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
-        <button type="button" class="btn btn-primary" id="saveTransactionBtn">
-          <i class="bi bi-check-circle me-2"></i> Enregistrer
-        </button>
-      </div>
+    <div class="col bg-light order-md-first bottom-nav-bar border-end">
+        <div class="row py-2 mx-md-1 row-cols-5 row-cols-md-1 w-110 g-md-2 align-items-center" id="menu">
+            
+            
+        </div>
     </div>
+      
   </div>
-</div>
 
-<!-- Delete Confirmation Modal -->
-<div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header border-0">
-        <h5 class="modal-title text-danger"><i class="bi bi-exclamation-triangle me-2"></i> Confirmation</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body text-center">
-        <i class="bi bi-trash text-danger" style="font-size: 3rem;"></i>
-        <h5 class="mt-3">Supprimer la transaction</h5>
-        <p class="text-muted">Êtes-vous sûr de vouloir supprimer cette transaction ? Cette action est irréversible.</p>
-        <div id="deleteTransactionInfo" class="bg-light p-3 rounded mb-3"></div>
-      </div>
-      <div class="modal-footer border-0">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
-        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Supprimer</button>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- Bootstrap JS Bundle -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<!-- jQuery -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <script>

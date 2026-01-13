@@ -6,16 +6,29 @@ import { Saving } from '../models/Savings';
 import { isNumber } from '../../utils/functions/functions'
 import { alertBox } from '../../utils/elements/alert_box';
 import { AlertButton } from '../../utils/classes/alert_button';
+
 var loggedInUser=JSON.parse(localStorage.getItem("loggedInUser"));
 
 
 export class SavingController{
     objectiveList=[];
     motifList= [
-        "clothes",
-        "Trip",
-        "Loan",
-        "House"
+        "Emergency Fund",
+        "Vacation",
+        "Education",
+        "Wedding",
+        "Car",
+        "Home Renovation",
+        "Investment",
+        "Retirement",
+        "Debt Repayment",
+        "Gifts",
+        "Medical",
+        "Business",
+        "Moving",
+        "Pet Care",
+        "Shopping",
+        "Other"
     ];
     static instance= new SavingController();
 
@@ -247,9 +260,9 @@ export class SavingController{
     }
 
     static fillMotifSelect(){
-        let options;
+        let options = "";
         for(let motif of SavingController.instance.motifList){
-            options += `<option value=${motif}>${motif}</option>`;
+            options += `<option value="${motif}">${motif}</option>`;
         } 
         
         $("#motif").html(

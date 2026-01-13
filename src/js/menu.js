@@ -4,10 +4,13 @@ class MenuItem{
     constructor(name, icon, selectedIcon){
         this.name= name;
         this.icon= icon;
-        this.selectedIcon= selectedIcon;  
+        this.selectedIcon= selectedIcon; 
     }
 }
-var selectedMenu=0;
+
+let pages=["../dashboard/dashboard.html","../transaction/transaction.html","../spare_objectives/spare_objectives.html","../loans_debts/loans_debts.html","../profile/profile_page.html"];
+var selectedMenu=pages.indexOf("../" + window.location.pathname.split("/")[2] + "/" + window.location.pathname.split("/")[3]);
+console.log("selectedMenu "+ selectedMenu);
 export function displayMenu(){
 
     let menuItems= [
@@ -53,15 +56,16 @@ export function displayMenu(){
             </div>
         </div>`;
         menuItem.addEventListener("click",function(){
-            document.getElementById(`${menuItems[selectedMenu].name}-menu-item`).classList.toggle("selected-menu-item");
-            if(selectedMenu != i){
-                document.getElementById(`${menuItems[selectedMenu].name}-icon`).setAttribute("class", menuItems[selectedMenu].icon);
-                document.getElementById(`${menuItems[i].name}-icon`).setAttribute("class",menuItems[i].selectedIcon);
+            window.location.href = pages[i]
+            // document.getElementById(`${menuItems[selectedMenu].name}-menu-item`).classList.toggle("selected-menu-item");
+            // if(selectedMenu != i){
+            //     document.getElementById(`${menuItems[selectedMenu].name}-icon`).setAttribute("class", menuItems[selectedMenu].icon);
+            //     document.getElementById(`${menuItems[i].name}-icon`).setAttribute("class",menuItems[i].selectedIcon);
 
-            }
-            selectedMenu = i;
-            document.getElementById(`${menuItems[i].name}-menu-item`).classList.toggle("selected-menu-item");
-            console.log("click on",i);
+            // }
+            // selectedMenu = i;
+            // document.getElementById(`${menuItems[i].name}-menu-item`).classList.toggle("selected-menu-item");
+            // console.log("click on",i);
         });
         menu.append(menuItem);
     }
