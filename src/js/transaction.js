@@ -10,7 +10,7 @@ var loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
 
 // CORRECTION: Une seule vérification avec le bon chemin
 if (!loggedInUser) {
-    window.location.href = "../views/authentication/login.html";
+    window.location.href = "../authentication/login.html";
 }
 
 $(document).ready(function() {

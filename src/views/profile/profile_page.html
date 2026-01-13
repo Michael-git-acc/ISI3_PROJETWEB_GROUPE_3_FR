@@ -8,21 +8,21 @@
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
- 
   
 
   <title>Profile</title>
   <style>
 
- 
 body {
   margin: 0;
   height: 100vh;
   font-family: 'Segoe UI', sans-serif;
-  background-color: #f7f8fa;
 }
 
+.app-wrapper{
+  min-height: 100vh;
+  background-color: #e5edf5;
+}
 
 .sidebar {
   background-color: #1f2937;
@@ -64,10 +64,17 @@ body {
   margin-bottom: 15px;
 }
 .cadre {
-  background-color: #87CEEB; 
-  border: 2px solid #333;
+  background-color: #f5f7f9; 
   margin-bottom: 10px; 
   box-sizing: border-box;
+}
+.cadre:hover {
+  background-color: rgb(235, 243, 250); 
+  margin-bottom: 10px; 
+  box-sizing: border-box;
+  width: 105%;
+  position: relative;
+  bottom: 10px;
 }
 
 .cadre1 {
@@ -249,21 +256,18 @@ body.dark-mode .text-muted {
 
   </style>
 </head>
-<body>
-  <div class="row position-fixed bottom-0 vw-110 ms-md-1">
+<body class="app-wrapper">
+  <div class="row bottom-0 vw-110 ms-md-1">
         <div class="app-body col-md-9">
           <div class="page-header d-flex justify-content-between align-items-center px-2">
-            <h4 class="fw-bold mb-0 page-title">Profile</h4>
-            <button id="notBtn" style="border: none;">
-              <i class="bi bi-bell-fill text-primary fs-4" id="notifIcon"></i>
-            </button>
+            <h3 class="fw-bold mb-4 page-title">Profile</h3>
           </div>
 
           <div class="row gx-4 gy-3">
             <!-- Colonne gauche: cadre 1 + cadre 2 -->
             <div class="col-md-3 d-flex flex-column gap-1">
               <!-- Cadre 1 -->
-              <div class="cadre cadre1 rounded-4 text-center p-3 bg-white">
+              <div class="cadre cadre1 rounded-4 text-center p-3">
                 <img src="../profile/image/ruchnelle.JPG" class="rounded-circle mx-auto d-block mb-3" alt="Photo de profil">
                 <h5 class="fw-bold mb-1" id="userName">Ronan Poolman</h5>
                 <p class="text-muted mb-4">Member</p>
@@ -275,8 +279,8 @@ body.dark-mode .text-muted {
                   </div>
                 </div>
 
-                <button class="btn btn-outline-danger rounded-24 mx-auto d-flex align-items-center justify-content-center gap-2 fs-30" id="dBtn" style="width: 150px;">
-                  <i class="bi bi-box-arrow-right fs-30"></i>
+                <button class="btn btn-outline-danger rounded-5 mx-auto d-flex align-items-center justify-content-center gap-2 fs-6" id="dBtn" style="width: 150px;">
+                  <i class="bi bi-box-arrow-right fs-6"></i>
                   Sign Out
                 </button>
             </div>
@@ -298,7 +302,7 @@ body.dark-mode .text-muted {
     
           <div class="col-md-6 d-flex flex-column gap-3">
             <!-- Cadre 3 -->
-            <div class="cadre cadre3 rounded-4 bg-white p-4 shadow-sm position-relative" style="min-height: 250px;">
+            <div class="cadre cadre3 rounded-4 p-4 shadow-sm position-relative" style="min-height: 250px;">
             <!-- Bouton Edit -->
             <button id="editBtn" class="btn btn-link position-absolute top-0 end-0 m-3 text-primary fw-semibold">
               <i class="bi bi-pencil-square me-1"></i>Edit
@@ -313,7 +317,7 @@ body.dark-mode .text-muted {
                 <span class="input-group-text bg-light border-0">
                   <i class="bi bi-person-fill text-secondary"></i>
                 </span>
-                <input type="text" id="userFull" class="form-control bg-light border-0" readonly>
+                <input type="text" id="userFull" class="form-control bg-transparent border-1 border-pill" readonly>
               </div>
               
               <!-- Email + Phone -->
@@ -324,7 +328,7 @@ body.dark-mode .text-muted {
                     <span class="input-group-text bg-light border-0">
                       <i class="bi bi-envelope-fill text-secondary"></i>
                     </span>
-                    <input type="email" id="userEmail" class="form-control bg-light border-0" readonly>
+                    <input type="email" id="userEmail" class="form-control bg-transparent border-1" readonly>
                   </div>
                 </div>
                 <div class="col-md-6">
@@ -333,7 +337,7 @@ body.dark-mode .text-muted {
                     <span class="input-group-text bg-light border-0">
                       <i class="bi bi-telephone-fill text-secondary"></i>
                     </span>
-                    <input type="tel" id="userPhone" class="form-control bg-light border-0" readonly>
+                    <input type="tel" id="userPhone" class="form-control bg-transparent border-1" readonly>
                   </div>
                 </div>
               </div>
@@ -344,21 +348,21 @@ body.dark-mode .text-muted {
             <!-- Ligne avec cadre 4 et 5 -->
             <div class="row g-3">
               <div class="col-md-6">
-                <div class="cadre cadre4 rounded-4 bg-white p-3 shadow-sm small" style="min-height:220px;">
+                <div class="cadre cadre4 rounded-4 p-3 shadow-sm small" style="min-height:220px;">
   <h6 class="fw-bold mb-3 fs-6">Settings</h6>
 
   <!-- Notifications -->
   <div class="d-flex justify-content-between align-items-center mb-2">
     <div class="d-flex align-items-center">
-       <button class="btn btn-light btn-sm me-2 p-1" id="securityBtn">
-        <i class="bi bi-bell-fill text-muted fs-6"></i>
+        <button class="btn btn-light btn-sm me-2 p-1" id="securityBtn">
+          <i class="bi bi-bell-fill text-muted fs-6"></i>
         </button>
       <div>
         <div class="fw-semibold">Notifications</div>
         <small class="text-muted">Manage alerts & push</small>
       </div>
     </div>
-      <button class="btn btn-light btn-sm me-2 p-1" id="notifBtn">
+      <button class="btn btn-light btn-sm me-2 p-1" id="notifBtn1">
     <i class="bi bi-chevron-right text-muted fs-6"></i>
     </button>
   </div>
@@ -374,7 +378,7 @@ body.dark-mode .text-muted {
         <small class="text-muted"> Password</small>
       </div>
     </div>
-     <button class="btn btn-light btn-sm me-2 p-1" id="notifBtn">
+      <button class="btn btn-light btn-sm me-2 p-1" id="notifBtn2">
     <i class="bi bi-chevron-right text-muted fs-6"></i>
     </button>
   </div>
@@ -393,7 +397,7 @@ body.dark-mode .text-muted {
     </div>
   </div>
 
-     </div>
+    </div>
    </div>
        <!--  cadre  5 -->
 

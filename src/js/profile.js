@@ -64,7 +64,12 @@ $(document).ready(function() {
 });
 
 $(document).ready(function() {
-  $("#notifBtn").on("click", function(e) {
+  $("#notifBtn1").on("click", function(e) {
+    e.preventDefault(); 
+    // Redirection vers la page notifications
+    window.location.href = "../notification/notification.html";
+  });
+  $("#notifBtn2").on("click", function(e) {
     e.preventDefault(); 
     // Redirection vers la page notifications
     window.location.href = "../notification/notification.html";
@@ -118,23 +123,23 @@ $(document).ready(function() {
     window.location.href = "profile_page.html";
   });
 });
-const notBtn = document.getElementById('notBtn');
-  const notifIcon = document.getElementById('notifIcon');
+// const notBtn = document.getElementById('notBtn');
+//   const notifIcon = document.getElementById('notifIcon');
 
-  notBtn.addEventListener('click', () => {
-    // Toggle entre cloche pleine et cloche barrée
-    if (notifIcon.classList.contains('bi-bell-fill')) {
-      notifIcon.classList.remove('bi-bell-fill');
-      notifIcon.classList.add('bi-bell-slash-fill');
-      notifIcon.classList.remove('text-primary');
-      notifIcon.classList.add('text-secondary'); 
-    } else {
-      notifIcon.classList.remove('bi-bell-slash-fill');
-      notifIcon.classList.add('bi-bell-fill');
-      notifIcon.classList.remove('text-secondary');
-      notifIcon.classList.add('text-primary'); 
-    }
-  });
+//   notBtn.addEventListener('click', () => {
+//     // Toggle entre cloche pleine et cloche barrée
+//     if (notifIcon.classList.contains('bi-bell-fill')) {
+//       notifIcon.classList.remove('bi-bell-fill');
+//       notifIcon.classList.add('bi-bell-slash-fill');
+//       notifIcon.classList.remove('text-primary');
+//       notifIcon.classList.add('text-secondary'); 
+//     } else {
+//       notifIcon.classList.remove('bi-bell-slash-fill');
+//       notifIcon.classList.add('bi-bell-fill');
+//       notifIcon.classList.remove('text-secondary');
+//       notifIcon.classList.add('text-primary'); 
+//     }
+//   });
 
 
 
