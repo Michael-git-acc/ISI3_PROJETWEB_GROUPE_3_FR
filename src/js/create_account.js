@@ -60,14 +60,18 @@ $("#signup_button").on("click", function(event){
                 0
             ),
             function(){
-                const toastTrigger = document.getElementById('liveToastBtn')
-                const toastLiveExample = document.getElementById('liveToast')
+                const toastTrigger = document.getElementById('liveToastBtn');
+                const toastLiveExample = document.getElementById('liveToast');
                 $("#toast_body").html(`Welcome ${$("#name").val() + " " + $("#firstname").val()}`);
                 
                 if (toastTrigger) {
-                    const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample)
-                    toastBootstrap.show()
+                    const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample);
+                    toastBootstrap.show();
+                    
                 }
+                setTimeout(function(){
+                    window.location.href = "../views/dashboard/dashboard.html";
+                });
             }
         );
 

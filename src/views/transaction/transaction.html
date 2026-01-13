@@ -306,7 +306,7 @@
       </div>
 
       <!-- Add Transaction Modal -->
-      <div class="modal fade z-3" id="addTransactionModal" tabindex="-1" aria-labelledby="addTransactionModalLabel" aria-hidden="true">
+      <div class="modal fade z-3" id="addTransactionModal" tabindex="-1" aria-labelledby="addTransactionModalLabel" aria-hidden="true" data-bs-backdrop="false">
         <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content">
             <div class="modal-header">
@@ -315,6 +315,10 @@
             </div>
             <div class="modal-body">
               <form id="transactionForm">
+                <div class="mb-3">
+                  <label for="formFile" class="form-label">Default file input example</label>
+                  <input class="form-control" type="file" id="documentScanne">
+                </div>
                 <!-- Type Selection -->
                 <div class="mb-4">
                   <label class="form-label fw-semibold">Type de transaction</label>
@@ -396,8 +400,10 @@
         </div>
       </div>
 
+      
+
       <!-- Delete Confirmation Modal -->
-      <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+      <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="false">
         <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content">
             <div class="modal-header border-0">
