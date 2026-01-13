@@ -16,6 +16,7 @@ export default {
         notification: resolve(__dirname, 'src/views/notification/notification.html'),
         spare_objectives: resolve(__dirname, 'src/views/spare_objectives/spare_objectives.html'),
         profile: resolve(__dirname, 'src/views/profile/profile_page.html'),
+        nothing: resolve(__dirname, "src/views/spare_objectives/nothing.html")
       }
     },
     outDir: '../dist'

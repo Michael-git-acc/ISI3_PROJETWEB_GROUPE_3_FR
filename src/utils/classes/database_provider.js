@@ -45,8 +45,8 @@ export class DatabaseProvider {
             alert("Database updated");
         }
 
-        DatabaseProvider.openRequest.onerror = function() {
-            console.log("opening database failed");
+        DatabaseProvider.openRequest.onerror = function(err) {
+            console.log(`opening database failed ${err}`);
         }
     }
 }
