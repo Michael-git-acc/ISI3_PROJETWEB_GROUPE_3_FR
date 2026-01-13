@@ -43,6 +43,20 @@ export class DatabaseProvider {
             historyStore.createIndex("date", "date", {unique: false});
             historyStore.createIndex("actionType", "actionType", {unique: false});
 
+            // Créer le store de notifications s'il n'existe pas
+                    if (!DatabaseProvider.instance.db.objectStoreNames.contains("notifications")) {
+                        console.log("Creating notifications store...");
+                        let notificationsStore = DatabaseProvider.instance.db.createObjectStore("notifications", { 
+                            keyPath: "id", 
+                            autoIncrement: true 
+                        });
+                        notificationsStore.createIndex("user", "auteur", { unique: false });
+                        notificationsStore.createIndex("type", "type", { unique: false });
+                        notificationsStore.createIndex("status", "status", { unique: false });
+                        notificationsStore.createIndex("createdAt", "createdAt", { unique: false });
+                        console.log("Notifications store created successfully");
+                    }
+
             
 
             alert("Database updated");

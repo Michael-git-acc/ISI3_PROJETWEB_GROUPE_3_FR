@@ -1,4 +1,4 @@
-// models/Loans.js
+ // models/Loans.js
 export class Loan {
     constructor(id = null, type = '', title = '', description = '', totalAmount = 0, 
                 amountPaid = 0, status = 'unpaid', creditor = '', dueDate = '', 
