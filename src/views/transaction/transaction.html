@@ -82,11 +82,10 @@
             </div>
             
             <div class="mobile-month-indicator mt-4" id="mobileMonthChart">
-              <!-- Dynamically generated -->
+            
             </div>
           </div>
           
-          <!-- Top cards (Desktop) -->
           <div class="row g-4 d-none d-lg-flex">
             <div class="col-lg-8">
               <div class="card p-4 h-100">
@@ -129,7 +128,6 @@
             </div>
           </div>
           
-          <!-- FILTER BAR (Desktop) -->
           <div class="mt-4 filter-bar d-none d-lg-flex">
             <div class="filter-pill flex-grow-1">
               <i class="bi bi-search text-muted"></i>
@@ -429,6 +427,77 @@
     </div>
       
   </div>
+
+  <!-- Bouton Assistant IA -->
+  <button class="ai-assistant-btn" id="aiAssistantBtn" title="Assistant IA">
+    <i class="bi bi-robot"></i>
+    <span class="ai-assistant-badge" id="aiBadge" style="display: none;">!</span>
+  </button>
+
+  <!-- Interface de Chat -->
+  <div id="deepseek-chat">
+    <div class="chat-header">
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-robot fs-4"></i>
+        <div>
+          <h6 class="mb-0 fw-bold">Assistant IA</h6>
+          <small id="chatStatus">Déconnecté</small>
+        </div>
+      </div>
+      <button class="btn btn-sm btn-light rounded-circle" id="minimizeChat">
+        <i class="bi bi-dash"></i>
+      </button>
+    </div>
+    
+    <div class="chat-body" id="chatMessagesContainer">
+      <div class="message assistant-message">
+        <strong>Assistant:</strong>
+        <span class="message-content">
+          Bonjour ! Je suis votre assistant IA pour analyser vos transactions financières.
+          <br><small class="text-muted">Pour commencer, entrez votre clé API DeepSeek ci-dessous.</small>
+        </span>
+      </div>
+    </div>
+    
+    <div class="chat-footer">
+      <div class="mb-3">
+        <div class="input-group">
+          <input type="password" 
+                class="form-control form-control-sm" 
+                id="apiKeyInput" 
+                placeholder="Clé API DeepSeek (sk-...)"
+                autocomplete="off">
+          <button class="btn btn-outline-secondary btn-sm" type="button" id="toggleApiKey">
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+        <div class="d-flex justify-content-between mt-1">
+          <small class="text-muted">
+            <a href="https://platform.deepseek.com/api_keys" target="_blank" class="text-decoration-none">
+              <i class="bi bi-key"></i> Obtenir une clé
+            </a>
+          </small>
+          <button class="btn btn-success btn-sm" id="testApiBtn">
+            <i class="bi bi-plug"></i> Tester
+          </button>
+        </div>
+      </div>
+      
+      <div class="input-group">
+        <input type="text" 
+              class="form-control" 
+              id="chatInput" 
+              placeholder="Posez votre question..." 
+              autocomplete="off"
+              disabled>
+        <div id="chatMessagesContainer"></div>
+        <button class="btn btn-primary" id="sendChatBtn" disabled>
+          <i class="bi bi-send"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
 
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
