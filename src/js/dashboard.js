@@ -1,5 +1,14 @@
-// import $ from 'jquery';
-// import Chart from 'chart.js/auto';
+import $ from 'jquery';
+import '../scss/dashboard.scss'
+
+import { displayMenu } from './menu';
+
+
+var loggedInUser=JSON.parse(localStorage.getItem("loggedInUser"));
+
+if(!loggedInUser){
+    window.location.href = "../authentication/login.html";
+}
 
 //Instance globale du diagramme
     let materialsChart = null;
@@ -136,8 +145,9 @@
     }
 
     $(document).ready(function (){
-        updateProgress(500, 2000);
-    
+        displayMenu();
+        updateProgress(1000, 2000);
+        
     });
 
     document.addEventListener('DOMContentLoaded', () => {
