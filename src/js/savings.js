@@ -10,9 +10,16 @@ import { SavingController } from './controllers/saving_controller';
 
 var loggedInUser=JSON.parse(localStorage.getItem("loggedInUser"));
 
+if (localStorage.getItem("darkMode") === "enabled") {
+    $("body").attr("data-bs-theme", "dark");
+}else{
+    $("body").attr("data-bs-theme", "light");
+}
+
 if(!loggedInUser){
     window.location.href = "../authentication/login.html";
 }
+
 
 $("#cancel_saving_goal").on("click",function(){
     $("#close_goal").click();

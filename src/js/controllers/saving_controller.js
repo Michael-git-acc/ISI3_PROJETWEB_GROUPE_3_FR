@@ -35,7 +35,7 @@ export class SavingController{
     constructor(){
 
     }
-
+    
     static fetchAllObjectives(){
         console.log(loggedInUser.email);
         let req= ObjectiveRepo.getAllUserObjectives(loggedInUser.email);
@@ -115,15 +115,19 @@ export class SavingController{
 
     static displayAllObjectives(){
         $("#saving_objective_list").html("");
+        let totalSaving=0;
         console.log(SavingController.instance.objectiveList)
         if(SavingController.instance.objectiveList == undefined){
 
         }
         else{
+            
             for(var i in SavingController.instance.objectiveList){
 
                 let objective=(SavingController.instance.objectiveList[i]);
                 let taux=(objective.montantAtteint / objective.montant)*100;
+                totalSaving+= objective.montantAtteint;
+                console.log("totalSaving"+ totalSaving);
                 $("#saving_objective_list").append(
                     `<div class="saving-objectives-box d-inline-block bg-light px-3 py-3 mb-2">
                         <div class="pb-2 d-flex">
@@ -256,6 +260,8 @@ export class SavingController{
                 });
 
             }
+            console.log(totalSaving)
+            $("#totalSaving").html(totalSaving);
         }
     }
 
