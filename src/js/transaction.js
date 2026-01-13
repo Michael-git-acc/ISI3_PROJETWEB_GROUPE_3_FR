@@ -1,7 +1,75 @@
 import '../scss/transaction.scss';
 import $ from "jquery"
 import { displayMenu } from './menu';
+import { TransactionController } from './controllers/transaction_controller';
+import { Transaction } from './models/Transaction';
 
+var loggedInUser=JSON.parse(localStorage.getItem("loggedInUser"));
+
+
+if (localStorage.getItem("darkMode") === "enabled") {
+    $("body").attr("data-bs-theme", "dark");
+}else{
+    $("body").attr("data-bs-theme", "light");
+}
+
+if(!loggedInUser){
+    window.location.href = "../authentication/login.html";
+}
+
+function validator(){
+    let valid= true;
+    console.log(loggedInUser.balance);
+    if(!$("#montant").val() || parseInt($("#montant").val())<=0){
+        alert("Veuillez entrer un montant valide.");
+        valid = false;
+    }
+    if(parseInt($("#montant").val()) > parseInt(loggedInUser.balance) && !$("#typeRevenue").prop('checked')){
+        alert("Le montant de la dépense dépasse le solde disponible.");
+        valid = false;
+    }
+    if(!$("#date").val()){
+        alert("Veuillez entrer une date valide.");
+        valid = false;
+    }
+    if(!$("#categorie").val() || $("#categorie").val() === ""){
+        alert("Veuillez sélectionner une catégorie.");
+        valid = false;
+    }
+    
+    return valid;
+}
+
+$("#saveTransactionBtn").on("click",function (){
+    if(validator()){     
+        let t= new Transaction(
+        null,
+        $("#typeRevenue").prop('checked') ? "revenu" : "dépense",
+        parseInt($("#montant").val()),
+        $("#categorie").val(),
+        $("#date").val(),
+        loggedInUser.email,
+        null
+        );
+        TransactionController.addTransaction(t);
+    }
+});
+
+
+$("#documentScanne").on("change", function(){
+    let file= document.getElementById("documentScanne");
+        console.log(file);
+        let filepath = file.files[0];
+        console.log(filepath);
+    TransactionController.scanDocument(filepath,function(montant){
+        console.log("Montant extrait : "+ montant);
+        if(montant){
+            $("#montant").val(montant);
+        }else{
+            alert("Aucun montant n'a pu être extrait du document. Dsl");
+        }
+    });
+});
 
 let isChatVisible = false;
 let deepseekAPIKey = '';
