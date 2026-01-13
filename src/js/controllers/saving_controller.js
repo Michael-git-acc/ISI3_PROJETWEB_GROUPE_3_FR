@@ -30,6 +30,26 @@ export class SavingController{
         "Shopping",
         "Other"
     ];
+
+    goalIcons = {
+        "Emergency Fund": "shield-exclamation",   // safety net / alert
+        "Vacation": "sun",                        // travel / holiday
+        "Education": "book",                      // learning
+        "Wedding": "heart",                       // love / marriage
+        "Car": "car-front",                       // vehicle
+        "Home Renovation": "house",               // home
+        "Investment": "graph-up",                 // growth chart
+        "Retirement": "person-arms-up",           // relaxation / freedom
+        "Debt Repayment": "cash-coin",            // money/coins
+        "Gifts": "gift",                          // present
+        "Medical": "heart-pulse",                 // health
+        "Business": "briefcase",                  // work
+        "Moving": "box-seam",                     // packing/moving box
+        "Pet Care": "paw",                        // animal care
+        "Shopping": "cart",                       // shopping cart
+        "Other": "question-circle"                // generic/unknown
+    };
+
     static instance= new SavingController();
 
     constructor(){
