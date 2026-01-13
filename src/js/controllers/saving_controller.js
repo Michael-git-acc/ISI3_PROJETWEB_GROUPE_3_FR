@@ -30,12 +30,32 @@ export class SavingController{
         "Shopping",
         "Other"
     ];
+
+    goalIcons = {
+        "Emergency Fund": "shield-exclamation",   // safety net / alert
+        "Vacation": "sun",                        // travel / holiday
+        "Education": "book",                      // learning
+        "Wedding": "heart",                       // love / marriage
+        "Car": "car-front",                       // vehicle
+        "Home Renovation": "house",               // home
+        "Investment": "graph-up",                 // growth chart
+        "Retirement": "person-arms-up",           // relaxation / freedom
+        "Debt Repayment": "cash-coin",            // money/coins
+        "Gifts": "gift",                          // present
+        "Medical": "heart-pulse",                 // health
+        "Business": "briefcase",                  // work
+        "Moving": "box-seam",                     // packing/moving box
+        "Pet Care": "paw",                        // animal care
+        "Shopping": "cart",                       // shopping cart
+        "Other": "question-circle"                // generic/unknown
+    };
+
     static instance= new SavingController();
 
     constructor(){
 
     }
-
+    
     static fetchAllObjectives(){
         console.log(loggedInUser.email);
         let req= ObjectiveRepo.getAllUserObjectives(loggedInUser.email);
@@ -62,6 +82,10 @@ export class SavingController{
                 $("#saving_amount_error").html("Veuillez remplir ce champ")
                 valid= false;
             }else{
+                if($("#saving_amount").val()> loggedInUser.balance){
+                    valid= false;
+                    $("#saving_amount_error").html("Vous n'avez pas suffisamment de fonds dans votre compte")
+                }
                 if(objective.montantAtteint + parseInt($("#saving_amount").val()) > objective.montant){
                     valid= false;
                     console.log("montant trop élevé");
@@ -115,15 +139,19 @@ export class SavingController{
 
     static displayAllObjectives(){
         $("#saving_objective_list").html("");
+        let totalSaving=0;
         console.log(SavingController.instance.objectiveList)
         if(SavingController.instance.objectiveList == undefined){
 
         }
         else{
+            
             for(var i in SavingController.instance.objectiveList){
 
                 let objective=(SavingController.instance.objectiveList[i]);
                 let taux=(objective.montantAtteint / objective.montant)*100;
+                totalSaving+= objective.montantAtteint;
+                console.log("totalSaving"+ totalSaving);
                 $("#saving_objective_list").append(
                     `<div class="saving-objectives-box d-inline-block bg-light px-3 py-3 mb-2">
                         <div class="pb-2 d-flex">
@@ -149,9 +177,6 @@ export class SavingController{
                                             <span class="dropdown-item" id="modify_objective_menu_button-${objective.id}" data-bs-toggle="offcanvas" data-bs-target="#offcanvas_new_goal" aria-controls="offcanvas_new_goal">
                                                 Modify this objective
                                             </span>
-                                            <span class="dropdown-item" id="withdraw_funds_menu_button-${objective.id}">
-                                                Withdraw funds
-                                            </span>
                                             <span class="dropdown-item text-danger" id="delete_funds_menu_button-${objective.id}" data-bs-toggle="offcanvas" data-bs-target="#alert-box" aria-controls="alert-box">
                                                 Delete
                                             </span>
@@ -171,7 +196,7 @@ export class SavingController{
                             <div class="progress-bar" style="width: ${taux}%; background-color:${objective.color}"></div>
                         </div>
                         <div class="d-flex w-100">
-                            <div class="btn btn-custom-light-blue text-custom-blue w-50 me-3">Edit</div>
+                            <div class="btn btn-custom-light-blue text-custom-blue w-50 me-3" id='${objective.id}-edit-button'>Edit</div>
                             <div class="btn btn-custom-blue text-light w-50" id='${objective.id}-add-button' data-bs-toggle='offcanvas' data-bs-target='#offcanvas_add_funds' aria-controls='offcanvas_add_funds'>Add Funds</div>
                         </div>
                         
@@ -198,7 +223,40 @@ export class SavingController{
                         SavingController.addFunds(objective);
                     });
                 })
-               
+
+                $(`#${objective.id}-edit-button`).on("click",function(){
+                    $("#amount").val(objective.montant);
+                    $("#goal").val(objective.objectiveName);
+                    $("#motif").val(objective.motif);
+                    $("#goal_color").val(objective.color);
+                    $("#offcanvas_goal_title").html("Modify Goal");
+                    $("#submit_new_goal_form").off("click");
+                    $("#submit_new_goal_form").html("Modify the goal");
+                    $("#submit_new_goal_form").on("click",function(){
+                        SavingController.saveNewGoal(objective);
+                    });
+                    $("#amount").off("keyup");
+                    $("#amount").on("keyup",function(){
+                        $("#amount_error").html("")
+                        if($("#amount").val() == ""){
+                            $("#amount_error").html("Veuillez remplir ce champ")
+                            valid= false;
+                        }else{
+                            if(!isNumber(parseInt($("#amount").val()))){
+                                $("#amount_error").html("Veuillez remplir une valeur valide Ex: 1500");
+                            }
+                            else{
+                                if(objective != null){
+                                    if(objective.montantAtteint > parseInt($("#amount").val())){
+                                        $("#amount_error").html("Si vous remplissez un nouvel objectif inférieur à votre somme déjà épargnée nous mettrons le surplus dans votre no Purpose saving");
+                                    }
+                                }
+                            }
+
+                        }
+                    });
+                });
+                
                 $(`#delete_funds_menu_button-${objective.id}`).on("click", function(){
                     console.log(objective);
                     alertBox(
@@ -256,6 +314,8 @@ export class SavingController{
                 });
 
             }
+            console.log(totalSaving)
+            $("#totalSaving").html(totalSaving);
         }
     }
 

@@ -5,6 +5,7 @@ export class TransactionRepo{
 
     }
 
+    
     static addRevenue(revenu, user, callback){
         let transaction= DatabaseProvider.instance.db.transaction(["user","transaction"],"readwrite");
         let transactionStore= transaction.objectStore("transaction");
@@ -14,7 +15,8 @@ export class TransactionRepo{
         user.balance += revenu.montant; 
 
         transactionStore.put(revenu.toObject());
-        userIndex.put(user.toObject());
+        userStore.put(user);
+        localStorage.setItem("loggedInUser", JSON.stringify(user));
 
         transaction.oncomplete= function(){
             callback();
@@ -28,9 +30,10 @@ export class TransactionRepo{
         let userIndex = userStore.index("email");
 
         user.balance -= depense.montant;
+        localStorage.setItem("loggedInUser", JSON.stringify(user));
 
         transactionStore.put(depense.toObject());
-        userIndex.put(user.toObject());
+        userStore.put(user);
     }
 
     static deleteTransaction(transactionObj, user){
@@ -46,24 +49,25 @@ export class TransactionRepo{
         else if (transactionObj.type === "depense") {
             user.balance += transactionObj.montant;
         }
-
+        
+        localStorage.setItem("loggedInUser", JSON.stringify(user));
         transactionStore.delete(transactionObj.id);
-        userIndex.put(user.toObject());
+        userStore.put(user);
     }
 
-    static getTransactionByUser(email){
+    static getTransactionByUser(email,callback){
         let transaction = DatabaseProvider.instance.db.transaction("transaction", "readonly");
         let transactionStore = transaction.objectStore("transaction");
         let userIndex = transactionStore.index("user");
 
         let request = userIndex.getAll(email);
 
-        // request.onsuccess = () => {
-        //      callback(request.result);
-        // };
+        request.onsuccess = () => {
+             callback(request.result);
+        };
 
-        // request.onerror = (event) => {
-        //     console.error("Erreur lors de la récupération des transactions :", event);
-        // };
+        request.onerror = (event) => {
+            console.error("Erreur lors de la récupération des transactions :", event);
+        };
     }
 }

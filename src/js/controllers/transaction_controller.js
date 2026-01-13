@@ -2,11 +2,17 @@ import { TransactionRepo } from '../repos/transaction_repository';
 import $ from 'jquery';
 import { alertBox } from "../../utils/elements/alert_box";
 import { AlertButton } from "../../utils/classes/alert_button";
-
+import regression from 'regression';
 var loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
 
+import { Chart, LineController, LineElement, PointElement, LinearScale, Title, Tooltip, Legend, CategoryScale } from 'chart.js';
+import Tesseract from 'tesseract.js';
+Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Title, Tooltip, Legend);
 export class TransactionController {
     transactionList = [];
+    expenseMap= new Map();
+    revenueMap= new Map();
+    regressionMap = new Map();
     filteredList = [];
     currentFilters = {
         type: 'all',
@@ -21,13 +27,176 @@ export class TransactionController {
 
     static fetchAllTransactions() {
         TransactionRepo.getTransactionByUser(loggedInUser.email, function (transactions) {
+            console.log('fetch');
             TransactionController.instance.transactionList = transactions;
             TransactionController.instance.filteredList = [...transactions];
             TransactionController.updateDashboardStats();
             TransactionController.displayRecentTransactions();
             TransactionController.displayMobileTransactions();
             TransactionController.updateTransactionCount();
+            TransactionController.initGraph();
         });
+    }
+
+    static buildDataGraphExpense(){
+        for(let transaction of TransactionController.instance.transactionList){
+            if(transaction.type=="dépense"){
+                if(TransactionController.instance.expenseMap.has(transaction.date.split("-")[2])){
+                    TransactionController.instance.expenseMap.set(transaction.date.split("-")[2],transaction.montant + TransactionController.instance.expenseMap.get(transaction.date.split("-")[2]));
+                }
+                else{
+                    TransactionController.instance.expenseMap.set(transaction.date.split("-")[2],transaction.montant)
+                }
+            }
+        }
+    }
+
+    static buildRegressionExpense(){
+        let data = Array.from(TransactionController.instance.expenseMap.keys()).map((key) => [parseInt(key), TransactionController.instance.expenseMap.get(key)]);
+        const result = regression.exponential(data);
+        for(let data of TransactionController.instance.expenseMap.keys()){
+            TransactionController.instance.regressionMap.set(data, result.predict(parseInt(data))[1]);
+        }
+        for(let i=Array.from(TransactionController.instance.expenseMap.keys()).length+1; i<=18; i++){
+            TransactionController.instance.regressionMap.set(i, result.predict(i)[1]);
+        }
+    }
+
+    static buildDataGraphRevenue(){
+        for(let transaction of TransactionController.instance.transactionList){
+            if(transaction.type=="revenu"){
+                if(TransactionController.instance.revenueMap.has(transaction.date.split("-")[2])){
+                    TransactionController.instance.revenueMap.set(transaction.date.split("-")[2],transaction.montant + TransactionController.instance.revenueMap.get(transaction.date.split("-")[2]));
+                }
+                else{
+                    TransactionController.instance.revenueMap.set(transaction.date.split("-")[2],transaction.montant)
+                }
+            }
+        }
+    }
+
+    static initGraph(){
+        if(TransactionController.instance.transactionList){
+            $("#desktopChart").html("<canvas id='myChart'></canvas>");
+            $("#mobileChart").html("<canvas id='myChart2'></canvas>");
+            const ctx = document.getElementById('myChart').getContext("2d");
+            const ctx2 = document.getElementById('myChart2').getContext("2d");
+            TransactionController.buildDataGraphExpense();
+            TransactionController.buildDataGraphRevenue();
+            TransactionController.buildRegressionExpense();
+            console.log(TransactionController.instance.expenseMap);
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: Array.from(TransactionController.instance.regressionMap.keys()),
+                    datasets: [{
+                        label: 'Dépenses',
+                        data: Array.from(TransactionController.instance.expenseMap.values()),
+                        borderColor: 'rgba(250, 80, 80, 1)',
+                        backgroundColor: 'rgba(250, 80, 80, 0.2)',
+                        fill: true,
+                        tension: 0.4,
+                        
+                    },
+                    {
+                        label: 'Revenus',
+                        data: Array.from(TransactionController.instance.revenueMap.values()),
+                        borderColor: 'rgba(100, 200, 100, 1)',
+                        backgroundColor: 'rgba(100, 200, 100, 0.2)',
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Prédiction Dépenses',
+                        data: Array.from(TransactionController.instance.regressionMap.values()),
+                        borderColor: 'rgba(250, 233, 80, 1)',
+                        backgroundColor: 'rgba(247, 250, 80, 0.2)',
+                        fill: true,
+                        tension: 0.4
+                    },
+
+                ],
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: true
+                        },
+                    },
+                    
+                    
+                }
+            });
+
+            new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: Array.from(TransactionController.instance.regressionMap.keys()),
+                    datasets: [{
+                        label: 'Dépenses',
+                        data: Array.from(TransactionController.instance.expenseMap.values()),
+                        borderColor: 'rgba(250, 80, 80, 1)',
+                        backgroundColor: 'rgba(250, 100, 100, 0.2)',
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Revenus',
+                        data: Array.from(TransactionController.instance.revenueMap.values()),
+                        borderColor: 'rgba(100, 200, 100, 1)',
+                        backgroundColor: 'rgba(100, 200, 100, 0.2)',
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Prédiction Dépenses',
+                        data: Array.from(TransactionController.instance.regressionMap.values()),
+                        borderColor: 'rgba(250, 233, 80, 1)',
+                        backgroundColor: 'rgba(247, 250, 80, 0.2)',
+                        fill: true,
+                        tension: 0.4
+                    },
+                ],
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { 
+                            display: true
+                        }
+                    },
+                    
+                }
+            });
+        }
+    }
+
+    static extractTotal(content){
+        let regex= /(\d+(?:\s?\d{3})*)(?=CFA|FCFA|FrancCFA)|(?<=TOTAL|TVA|TTC)\s*(\d+(?:\s?\d{3})*)/gi;
+        let match= content.match(regex);
+        return match ? match[0].replace(/\s/g, '') : null;
+    }
+
+    static scanDocument(filepath, callback){
+
+
+        if(filepath){
+            const reader = new FileReader();
+            reader.onload = function(){
+                const img = new Image();
+                img.src = reader.result;
+                img.onload = function(){
+                    Tesseract.recognize(img).then(
+                        ({data:{text}}) => {
+
+                            callback(TransactionController.extractTotal(text));
+                            console.log(text);
+                        }
+                    )
+                }
+            }
+            reader.readAsDataURL(filepath);
+        }
     }
 
     static updateDashboardStats() {
@@ -400,10 +569,12 @@ export class TransactionController {
         // Add to database
         if (transaction.type === "revenu") {
             TransactionRepo.addRevenue(transaction, loggedInUser,function(){
-                console.log("revenue added")
+                console.log("revenue added");
             });
         } else {
-            TransactionRepo.addExpense(transaction, loggedInUser);
+            TransactionRepo.addExpense(transaction, loggedInUser,function(){
+                console.log("revenue added");
+            });
         }
 
         // Add to list
@@ -414,6 +585,7 @@ export class TransactionController {
         
         // Update dashboard stats
         TransactionController.updateDashboardStats();
+        TransactionController.initGraph();
     }
 
     // Helper methods

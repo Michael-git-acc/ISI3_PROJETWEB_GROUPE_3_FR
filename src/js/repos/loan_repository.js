@@ -1,7 +1,7 @@
 // repos/loan_repository.js
 export class LoanRepository {
     static dbName = "app_db";
-    static dbVersion = 8; // Synchronisé avec DatabaseProvider
+    static dbVersion = 1; // Synchronisé avec DatabaseProvider
     static storeName = "loans";
 
     static async getDB() {

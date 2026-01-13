@@ -11,7 +11,6 @@
   <style>
     body {
       background: #f7f9fc;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
       min-height: 100vh;
       padding-bottom: 80px;
     }
@@ -339,11 +338,11 @@
           
           <div class="row mb-3">
             <div class="col-6">
-              <label class="form-label">Montant total ($) *</label>
+              <label class="form-label">Montant total (FCFA) *</label>
               <input type="number" class="form-control" id="loanTotalAmount" min="0" step="0.01" required placeholder="2200.00">
             </div>
             <div class="col-6">
-              <label class="form-label">Montant payé ($) *</label>
+              <label class="form-label">Montant payé (FCFA) *</label>
               <input type="number" class="form-control" id="loanAmountPaid" min="0" step="0.01" required placeholder="1100.00">
             </div>
           </div>
@@ -402,10 +401,10 @@
         <div class="text-center mb-3">
           <p class="mb-1 text-muted">Loan:</p>
           <h6 class="fw-bold" id="paymentLoanTitle">-</h6>
-          <p class="mb-0">Remaining: <strong id="paymentRemaining">$0.00</strong></p>
+          <p class="mb-0">Remaining: <strong id="paymentRemaining">FCFA0.00</strong></p>
         </div>
         <div class="mb-3">
-          <label class="form-label">Payment Amount ($)</label>
+          <label class="form-label">Payment Amount (FCFA)</label>
           <input type="number" class="form-control" id="paymentAmount" min="0.01" step="0.01" required placeholder="0.00">
         </div>
       </div>
@@ -436,9 +435,9 @@
                 <span class="text-muted">Total Debts (Payable)</span>
                 <i class="bi bi-arrow-up-right text-danger"></i>
               </div>
-              <div class="report-stat-value text-danger" id="reportTotalPayables">$0.00</div>
+              <div class="report-stat-value text-danger" id="reportTotalPayables">FCFA0.00</div>
               <div class="d-flex justify-content-between mt-2">
-                <small class="text-muted">Paid: <span id="reportPayablesPaid">$0.00</span></small>
+                <small class="text-muted">Paid: <span id="reportPayablesPaid">FCFA0.00</span></small>
                 <span class="badge bg-danger-subtle text-danger" id="reportPayablesPercentage">0%</span>
               </div>
               <div class="progress mt-2" style="height: 6px;">
@@ -454,9 +453,9 @@
                 <span class="text-muted">Total Credits (Receivable)</span>
                 <i class="bi bi-arrow-down text-success"></i>
               </div>
-              <div class="report-stat-value text-success" id="reportTotalReceivables">$0.00</div>
+              <div class="report-stat-value text-success" id="reportTotalReceivables">FCFA0.00</div>
               <div class="d-flex justify-content-between mt-2">
-                <small class="text-muted">Received: <span id="reportReceivablesPaid">$0.00</span></small>
+                <small class="text-muted">Received: <span id="reportReceivablesPaid">FCFA0.00</span></small>
                 <span class="badge bg-success-subtle text-success" id="reportReceivablesPercentage">0%</span>
               </div>
               <div class="progress mt-2" style="height: 6px;">
@@ -472,7 +471,7 @@
                 <span class="text-muted">Due Soon (7 days)</span>
                 <i class="bi bi-clock text-warning"></i>
               </div>
-              <div class="report-stat-value text-warning" id="reportDueSoon">$0.00</div>
+              <div class="report-stat-value text-warning" id="reportDueSoon">FCFA0.00</div>
               <small class="text-muted" id="reportDueSoonCount">0 loan(s)</small>
             </div>
           </div>
@@ -484,7 +483,7 @@
                 <span class="text-muted">Overdue</span>
                 <i class="bi bi-exclamation-triangle text-danger"></i>
               </div>
-              <div class="report-stat-value text-danger" id="reportOverdue">$0.00</div>
+              <div class="report-stat-value text-danger" id="reportOverdue">FCFA0.00</div>
               <small class="text-muted" id="reportOverdueCount">0 loan(s)</small>
             </div>
           </div>
@@ -497,7 +496,7 @@
                   <span class="text-white-50">Net Balance</span>
                   <p class="mb-0 small text-white-50">(Receivables - Payables)</p>
                 </div>
-                <div class="report-stat-value" id="reportNetBalance">$0.00</div>
+                <div class="report-stat-value" id="reportNetBalance">FCFA0.00</div>
               </div>
             </div>
           </div>
@@ -577,7 +576,7 @@
                   <i class="bi bi-arrow-up-right"></i>
                 </div>
                 <p class="text-muted mb-0">Total Dettes</p>
-                <h4 class="fw-bold" id="totalPayables">$0.00</h4>
+                <h4 class="fw-bold" id="totalPayables">FCFA0.00</h4>
               </div>
             </div>
           </div>
@@ -589,7 +588,7 @@
                   <i class="bi bi-arrow-down"></i>
                 </div>
                 <p class="text-muted mb-0">Total Créances</p>
-                <h4 class="fw-bold" id="totalReceivables">$0.00</h4>
+                <h4 class="fw-bold" id="totalReceivables">FCFA0.00</h4>
               </div>
             </div>
           </div>

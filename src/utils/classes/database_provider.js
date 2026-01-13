@@ -42,11 +42,16 @@ export class DatabaseProvider {
             historyStore.createIndex("user", "auteur", {unique: false});
             historyStore.createIndex("date", "date", {unique: false});
             historyStore.createIndex("actionType", "actionType", {unique: false});
+
+            
+
             alert("Database updated");
+
+
         }
 
-        DatabaseProvider.openRequest.onerror = function() {
-            console.log("opening database failed");
+        DatabaseProvider.openRequest.onerror = function(err) {
+            console.log(`opening database failed ${err}`);
         }
     }
 }

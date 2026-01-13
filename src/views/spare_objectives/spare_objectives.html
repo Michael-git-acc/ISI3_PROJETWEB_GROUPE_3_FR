@@ -17,8 +17,8 @@
                 <div class="col bg-custom-light-blue2 saving-header mb-5 ">
                     <div class="row px-4 py-4">
                         <h2 class="text-light col-12 mb-4 mb-md-1">Savings Goals</h2>
-                        <span class="text-custom-light-gray col-12">Total Savings Balance</span>
-                        <h1 class="text-light col-8">124000000</h1>
+                        <span class="text-light col-12">Total Savings Balance</span>
+                        <h1 class="text-light col-8" id="totalSaving">124000000</h1>
                     </div>
                     <div class="position-absolute top-100 start-50 translate-middle w-100 text-center">
                         <button class="rounded-pill text-custom-blue bg-light w-auto quick-saving-button" id="new_goal" data-bs-toggle="offcanvas" data-bs-target="#offcanvas_new_goal" aria-controls="offcanvas_new_goal">
@@ -53,12 +53,12 @@
         </div>
         
     </div>
-    <div class="offcanvas offcanvas-start position-fixed top-50 start-50 translate-middle" id="offcanvas_new_goal">
+    <div class="offcanvas offcanvas-start position-fixed top-50 start-50 translate-middle border rounded-2 p-3" id="offcanvas_new_goal" style="background-color: rgb(226, 234, 248);">
         <div class="offcanvas-header">
             <h5 id="offcanvas_goal_title">New Goal</h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="close" id="close_goal"></button>
         </div>
-        <div class="offcanvas-body">
+        <div class="offcanvas-body ">
             <div class="new_goal_form">
                 <form action="">
                     <div class="field-list">
@@ -92,8 +92,8 @@
                 </form>
                 
                 <div class="options_button_box">
-                    <button class="btn btn-danger" id="cancel_saving_goal">Cancel</button>
-                    <button class="btn btn-custom-blue" id="submit_new_goal_form">Add New Goal</button>
+                    <button class="btn btn-danger position-relative" id="cancel_saving_goal">Cancel</button>
+                    <button class="btn btn-custom-blue position-relative" id="submit_new_goal_form">Add New Goal</button>
                 </div>
             </div>
         </div>
